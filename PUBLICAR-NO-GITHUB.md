@@ -1,53 +1,53 @@
-# Como publicar o Autosync Trophies no GitHub
+# Como publicar o Autosync PS5 v1.4.7 no GitHub
 
-Passo a passo único. Depois disso, cada versão nova é só repetir o passo 4.
+Passo a passo para atualizar o repositório existente
+(`Bilie-Channel/Autosync-Trophies`) e publicar a release v1.4.7.
 
-## 1. Criar o repositório
+## 1. Renomear o repositório
 
-1. Entre em [github.com/new](https://github.com/new).
-2. Nome: **autosync-trophies**. Visibilidade: **Public**.
-3. Não marque nenhuma opção de inicialização (sem README, sem .gitignore,
-   sem licença — já vão os nossos). Clique em **Create repository**.
+1. Abra o repositório no GitHub → **Settings**.
+2. Em **Repository name**, troque para `Autosync-PS5` e clique em
+   **Rename**. O endereço antigo redireciona sozinho.
+3. O site passa a ser `https://bilie-channel.github.io/autosync-ps5/`
+   (privacidade em `.../privacidade.html`). Depois, no Google Cloud
+   Console → Tela de consentimento OAuth → Branding, troque o nome do app
+   para **Autosync PS5** e atualize as URLs para esse endereço.
 
-## 2. Enviar os arquivos
+## 2. Enviar os arquivos atualizados
 
-1. Extraia o zip `autosync-trophies-repositorio.zip` numa pasta.
-2. Na página do repositório vazio, clique em
-   **uploading an existing file**.
-3. Arraste **o conteúdo** da pasta `autosync-trophies-repo` (não a pasta em
-   si), **menos o `autosync_trophies.elf`** — ele vai na Release, não no
-   código. As pastas `payload`, `docs` e `windows` vão junto com tudo
-   dentro.
-4. Em "Commit changes", escreva `Autosync Trophies v1.0.1` e confirme.
+1. Extraia o `autosync-ps5-repositorio.zip` numa pasta.
+2. No repositório, **Add file → Upload files**.
+3. Arraste **o conteúdo** da pasta extraída (não a pasta em si) — README,
+   CHANGELOG, LICENSE, RELEASE-v1.4.7.md, PUBLICAR-NO-GITHUB.md,
+   .gitignore e as pastas `payload`, `docs`, `windows` e `assets`.
+   **Não** vai nenhum `.elf` nem `.zip` no código: eles vão na Release.
+4. Em "Commit changes", escreva `Autosync PS5 v1.4.7` e confirme.
+   Arquivos com o mesmo nome são substituídos.
 
-> Se o arrastar-e-soltar não levar as pastas, envie em partes: primeiro os
-> arquivos soltos, depois entre em cada pasta criada e envie o conteúdo
-> dela. Ou use o GitHub Desktop: clone o repositório, copie o conteúdo
-> para dentro (sem o ELF), commit e push.
+> Se o arrastar-e-soltar não levar as pastas, envie em partes ou use o
+> GitHub Desktop: clone o repositório, copie o conteúdo para dentro,
+> commit e push. Apague do repositório arquivos antigos que não existam
+> mais no pacote, se houver.
 
-## 3. Publicar o site (página inicial + privacidade)
+## 3. Conferir o site
 
-1. No repositório, **Settings → Pages**.
-2. Em *Source*: **Deploy from a branch**. Branch: **main**, pasta:
-   **/docs**. Salve.
-3. Em um ou dois minutos o site estará em
-   `https://SEUUSUARIO.github.io/autosync-trophies/`, com a privacidade em
-   `.../privacidade.html`. São esses endereços que vão no cadastro do
-   Google (Branding), se ainda não estiverem lá.
+1. **Settings → Pages**: Source **Deploy from a branch**, branch **main**,
+   pasta **/docs** (já deve estar assim).
+2. Abra `https://bilie-channel.github.io/autosync-ps5/` e confira o logo
+   e o nome novos.
 
-## 4. Criar a Release v1.0.1
+## 4. Criar a Release v1.4.7
 
-1. Na página do repositório, clique em **Releases** (lado direito) →
-   **Create a new release**.
-2. Tag: **v1.0.1** (crie a tag nova ao digitar). Título:
-   **Autosync Trophies v1.0.1**.
-3. Cole o conteúdo de `RELEASE-v1.0.1.md` na descrição.
-4. Arraste o **`autosync_trophies.elf`** (o que ficou de fora do passo 2)
-   para a área de anexos.
-5. **Publish release**.
+1. Na página do repositório, **Releases → Draft a new release**.
+2. **Tag**: digite `v1.4.7` e escolha criar a tag nova.
+3. **Título**: `Autosync PS5 v1.4.7`.
+4. **Descrição**: cole o conteúdo inteiro de `RELEASE-v1.4.7.md`.
+5. **Anexos**: arraste para a área de anexos os dois arquivos:
+   - `autosync_ps5_v1.4.7.elf`
+   - `Autosync-PS5-windows.zip`
+6. **Publish release**.
 
 ## Pronto
 
-A página do repositório mostrará o README com as instruções, a Release
-terá o ELF para baixar e o site estará no ar. Para divulgar, é só passar o
-link do repositório.
+Confira a página do repositório (README com logo), a release com os dois
+anexos baixando e o site no ar. Para divulgar, passe o link do repositório.

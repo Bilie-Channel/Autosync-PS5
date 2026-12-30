@@ -1,0 +1,1220 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta name=viewport content="width=device-width,initial-scale=1"><title>Autosync PS5 v1.4.7</title><link rel=icon type="image/png" href="/icon.png?v=logo-autosync-ps5-v2"><link rel=apple-touch-icon href="/icon.png?v=logo-autosync-ps5-v2"><style>
+/* temas do Gerenciador Infinitude; padrao Azul infinito */
+:root{color-scheme:dark;--lateral:#132035;--lateral-texto:#b8cbe8;--papel:#20314e;--cartao:#18263f;--borda:#3a5078;--tinta:#eef4ff;--suave:#a9bcd8;--coral:#ff7a59;--verde:#1e9e7a;--verde2:#178463;--ruim:#ff8a7a;--neutro:#2c456b;--neutro2:#35527f;--campo:#101c30;--log:#0d1728;--log-texto:#ffe9d2;--pillok-bg:#1f4d3a;--pillok-texto:#a7e8c8;--pillwarn-bg:#574325;--pillwarn-texto:#ffd9a0;--desativado:#8298b5}
+html[data-tema=ameixa_noturna]{--lateral:#201627;--lateral-texto:#c9b8dd;--papel:#30243e;--cartao:#261b31;--borda:#4a3a5e;--tinta:#f6eff9;--suave:#b9a9c9;--coral:#ff7a59;--verde:#1e9e7a;--verde2:#178463;--ruim:#ff8a7a;--neutro:#433058;--neutro2:#4e3866;--campo:#1d1427;--log:#17101f;--log-texto:#ffe9d2;--pillok-bg:#1f4d3a;--pillok-texto:#a7e8c8;--pillwarn-bg:#5a4325;--pillwarn-texto:#ffd9a0;--desativado:#8d7d9e}
+html[data-tema=grafite_quente]{--lateral:#231f1c;--lateral-texto:#d3c4b4;--papel:#37302b;--cartao:#2b2622;--borda:#5a4f46;--tinta:#f8f1e9;--suave:#c2b2a2;--coral:#ff8a5c;--verde:#2a9d78;--verde2:#218365;--ruim:#ff9682;--neutro:#4d4239;--neutro2:#5a4d42;--campo:#201b18;--log:#1a1614;--log-texto:#ffe9d2;--pillok-bg:#274d3d;--pillok-texto:#b2e6ca;--pillwarn-bg:#5c4527;--pillwarn-texto:#ffdda8;--desativado:#a08d7c}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--borda) transparent}
+html{background:var(--papel)}body{position:fixed;inset:0;margin:0;background:var(--papel);color:var(--tinta);font:15px "Segoe UI",system-ui,sans-serif;height:100vh;display:flex;overflow:hidden}
+button,select,input{font:inherit;color:var(--tinta);background:var(--neutro);border:1px solid var(--borda);border-radius:9px;padding:8px 14px}
+input,select{background:var(--campo)}
+button{cursor:pointer;font-weight:600}button:hover{background:var(--neutro2)}button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--verde);border-color:var(--verde);color:#fff}.primary:hover{background:var(--verde2)}
+.danger{color:var(--ruim)}
+/* barra lateral */
+#side{width:248px;flex:none;background:var(--lateral);display:flex;flex-direction:column;padding:0 18px 18px;border-right:1px solid var(--borda)}
+#side .accent{height:6px;background:var(--coral);margin:0 -18px 22px;border-radius:0 0 6px 6px}
+#brandRow{display:flex;align-items:center;gap:12px}
+#brandLogo{width:54px;height:54px;border-radius:13px;flex:none}
+#brand{font-size:27px;font-weight:800;line-height:1.12}
+#brand span{color:var(--coral)}
+#tagline{color:var(--lateral-texto);font-size:13px;margin:10px 0 26px;line-height:1.5}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button,.nav a{text-align:left;background:transparent;border:1px solid transparent;padding:11px 14px;font-size:16px;border-radius:11px;color:var(--tinta);text-decoration:none;font-weight:600;cursor:pointer}
+.nav button:hover,.nav a:hover{background:var(--neutro)}
+.nav button.on,.nav a.on{background:var(--neutro);border-color:var(--borda)}
+#sideStatus{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+#sideStatus .pill{align-self:flex-start}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--pillok-bg);color:var(--pillok-texto)}
+.pill.warn{background:var(--pillwarn-bg);color:var(--pillwarn-texto)}
+#sideAuto,#sideCloud{font-size:12.5px;color:var(--lateral-texto);line-height:1.45}
+#gear{width:100%;padding:10px 14px;font-size:14px;margin-top:4px}
+#foot{margin-top:16px;padding-top:13px;border-top:1px solid var(--borda);color:var(--lateral-texto);font-size:12.5px}
+#credito{display:block;line-height:1.55}#credito .base{font-size:11px;opacity:.75}
+/* principal */
+#main{flex:1;display:flex;flex-direction:column;min-width:0;padding:20px 22px;gap:14px}
+h2{margin:0;font-size:21px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.toolbar input{flex:1;min-width:170px}
+.view{display:none;flex:1;min-height:0;flex-direction:column;gap:14px;overflow:hidden}
+.view>*{flex:none}
+.viewHead{flex:none;display:flex;flex-direction:column;gap:14px}
+#savesWrap{flex:1;min-height:0;overflow-y:auto;padding-right:4px;padding-bottom:6px}
+#nuvemScroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:4px;padding-bottom:6px}
+#nuvemScroll>*{flex:none}
+#savesList{display:flex;flex-direction:column;gap:14px}
+.profHead{font-size:17px;font-weight:800;margin:2px 0 -6px}
+.saveGame{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.saveGame .row{padding:0}.saveGame .row:hover{background:transparent}
+.gameBtns{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.gameBtns button{white-space:nowrap}
+.bkCount{font-size:12px;color:var(--suave)}
+#savesRefresh,#trophyRefresh{margin-left:auto}
+.tv .nav a{font-size:19px;padding:14px 16px}
+details.slots summary{cursor:pointer;color:var(--suave);font-size:13px;padding:2px 0}
+details.slots .note{margin-top:4px;line-height:1.6}
+.view.on{display:flex}
+#jogosWrap{flex:1;min-height:0;overflow-y:auto;padding-right:4px;padding-bottom:6px}
+#games{display:flex;flex-direction:column;gap:14px}
+.game{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+/* v1.4.7: linha de jogo com altura identica em Trofeus e Saves
+   (mesma altura fixa, icone, linhas de texto e botoes; a barra de
+   progresso dos trofeus nao deixa a linha mais alta que a dos saves) */
+.game>.row{height:92px;box-sizing:border-box}
+.game .pick{height:100%}
+.game .grow{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.game .line{height:22px}
+.game .count,.game .small,.game .bkCount{line-height:18px;height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game .bar{flex:none}
+.gameBtns{align-self:center}
+.gameBtns button{height:42px;min-width:132px;padding:0 16px}
+.tv .game>.row{height:108px}
+.tv .game .line{height:26px}
+.tv .game .count,.tv .game .small,.tv .game .bkCount{line-height:21px;height:21px}
+.tv .gameBtns button{height:50px;min-width:150px}
+@media(max-width:820px){.game>.row{height:auto;min-height:92px}.gameBtns button{min-width:0}}
+.game .row{padding:0}.game .row:hover{background:transparent}
+.game .chev{flex:none;color:var(--suave);font-size:18px;font-weight:800;padding:0 2px}
+.trophyList{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--borda);padding-top:12px}
+.game .pick{flex:1;min-width:0;display:flex;gap:11px;align-items:center;background:transparent;border:0;padding:0;text-align:left}
+.game img,.game .ph{width:52px;height:52px;flex:none;object-fit:contain;border-radius:8px}
+.ph{background:var(--campo)}
+.grow{flex:1;min-width:0}
+.line{display:flex;align-items:center;gap:7px}
+.name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:800;background:var(--tinta);color:var(--lateral);flex:none}
+.tag.p4{background:var(--log);color:var(--tinta);border:1px solid var(--borda)}
+.count{font-size:12.5px;color:var(--pillok-texto)}
+.small{font-size:12px;color:var(--suave)}
+.bar{height:6px;background:var(--campo);border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--verde);border-radius:99px}
+.row{display:flex;gap:11px;align-items:center;padding:8px 6px;border-radius:9px}
+.row:hover{background:var(--neutro)}
+.row img,.row .ph{width:44px;height:44px;object-fit:contain;border-radius:7px;flex:none}
+.trow{background:var(--papel);border:1px solid var(--borda);border-left:5px solid var(--borda);border-radius:12px;padding:11px 13px;gap:13px}
+.trow:hover{background:var(--neutro)}
+.trow img,.trow .ph{width:54px;height:54px;border-radius:9px}
+.trow.locked{opacity:.62}.trow.locked img{filter:grayscale(1)}
+.trow.gP{border-left-color:#7fd4ff}.trow.gG{border-left-color:#ffd24a}.trow.gS{border-left-color:#d8d8d8}.trow.gB{border-left-color:#e09a5a}
+.gradePill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid currentColor}
+.gradeCounts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.bkRow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--borda);padding:11px 2px}
+.bkRow:first-of-type{border-top:0}
+.detail{font-size:13px;color:var(--suave)}
+.side{text-align:right;flex:none}
+.P{color:#7fd4ff;font-weight:700}.G{color:#ffd24a;font-weight:700}.S{color:#d8d8d8;font-weight:700}.B{color:#e09a5a;font-weight:700}
+.state{font-size:12.5px;color:var(--suave)}
+.state.ok{color:var(--pillok-texto)}
+/* cartões */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:17px}
+.card .row{padding:0}.card .row:hover{background:transparent}
+#cloudLogin{display:none;gap:18px;align-items:center;background:var(--campo);border:1px solid var(--borda);border-radius:14px;padding:16px}
+#cloudQr{background:#fff;padding:9px;border-radius:10px;line-height:0;flex:none}
+#cloudCode{font-size:38px;font-weight:800;letter-spacing:3px}
+.note{color:var(--suave);font-size:13px;line-height:1.5}
+details summary{cursor:pointer;color:var(--suave);font-size:13.5px}
+details .toolbar{margin-top:10px}details input{flex:1;min-width:190px}
+#cloudResult{white-space:pre-wrap;font-size:13px;background:var(--log);border:1px solid var(--borda);border-radius:12px;padding:14px;display:none;margin:0;overflow:auto;max-height:300px}
+#logWrap{flex:none;display:none;flex-direction:column;gap:7px}
+#savesLive{display:none;align-items:center;gap:9px;background:var(--campo);border:1px solid var(--borda);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#savesLive::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--verde)}
+#savesLive.running::before{background:var(--coral);animation:savesPulse 1.1s ease-in-out infinite}
+@keyframes savesPulse{50%{opacity:.3;transform:scale(.72)}}
+.tv #savesLive{font-size:15px;padding:9px 16px}
+#log{height:84px;flex:none;position:static;overflow:auto;background:var(--log);color:var(--log-texto);border:1px solid var(--borda);border-radius:12px;padding:10px 14px;font-size:12.5px;white-space:pre-wrap;display:none}
+/* componente unico de dialogo (confirmar/escolher/configuracoes) */
+.modal{position:fixed;inset:0;z-index:10;background:color-mix(in srgb,var(--log) 80%,transparent);display:none;align-items:center;justify-content:center;padding:16px}
+#ask{z-index:12}
+.dialogCard{background:var(--papel);border:1px solid var(--borda);padding:22px;border-radius:16px;width:460px;max-width:93vw;max-height:92vh;overflow:auto;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.dialogTitle{margin:0 0 10px;font-size:19px;font-weight:800;line-height:1.25}
+.dialogText{margin:0 0 18px;line-height:1.55;white-space:pre-wrap;color:var(--tinta)}
+.dialogBtns{display:flex;gap:9px;flex-wrap:wrap}
+.dialogBtns button{flex:1 1 120px;min-height:44px;padding:10px 14px;border-radius:10px}
+.dialogBtns button.danger{border-color:var(--ruim)}
+.modal label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.tv .dialogCard{width:560px;padding:28px}.tv .dialogTitle{font-size:24px}.tv .dialogText{font-size:18px}.tv .dialogBtns button{min-height:54px;font-size:18px}
+@media(max-width:560px){.dialogCard{padding:18px}.dialogBtns{flex-direction:column}.dialogBtns button{flex:none;width:100%}}
+/* TV: leitura do sofá */
+.tv body,.tv{font-size:18px}
+.tv .small,.tv .detail,.tv .count,.tv .note,.tv .state{font-size:15px}
+.tv #brand{font-size:32px}.tv #brandLogo{width:64px;height:64px}.tv .nav button{font-size:19px;padding:14px 16px}
+.tv #sideAuto,.tv #sideCloud{font-size:15px}.tv #gear{font-size:16px;padding:12px 16px}.tv #foot{font-size:14px}.tv #credito .base{font-size:12.5px}
+.tv #side{width:290px}
+.tv .game img,.tv .game .ph{width:60px;height:60px}.tv #cloudCode{font-size:48px}
+@media(max-width:820px){
+ body{flex-direction:column;overflow:auto;height:auto;min-height:100vh}
+ #side{width:auto;border-right:0;border-bottom:1px solid var(--borda);padding-bottom:14px}
+ #tagline{margin-bottom:14px}.nav{flex-direction:row}.nav button,.nav a{flex:1;text-align:center}
+ #sideStatus{margin-top:14px}
+ #jogosWrap{overflow:visible}
+ #savesWrap,#nuvemScroll{overflow:visible}
+ .viewHead{position:sticky;top:0;z-index:5;background:var(--papel);padding:10px 0}
+ #savesRefresh,#trophyRefresh{margin-left:0}
+ #log{height:110px}
+}
+
+/* v1.4.7: cabecalhos Trofeus/Saves identicos (mesmo molde) */
+.headAction{width:170px;flex:none;text-align:center}
+/* v1.4.3: cabecalho estavel — nada muda de lugar com status/log/poll */
+#main{position:relative}
+.viewHead{min-height:104px;flex:none}
+.viewHead h2{height:28px;line-height:28px;white-space:nowrap;overflow:hidden}
+.viewHead .note{height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toolbar{height:44px;flex-wrap:nowrap}
+.toolbar>*{flex:none}
+.toolbar input{flex:1;min-width:0}
+.toolbar select{width:170px}
+#trophyRefresh,#savesRefresh{margin-left:auto;width:132px;flex:none;text-align:center}
+#jogosWrap,#savesWrap,#nuvemScroll{scrollbar-gutter:stable;padding-bottom:170px}
+#logWrap{position:absolute;left:22px;right:22px;bottom:14px;z-index:6}
+#tagline{height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sideAuto,#sideCloud{height:20px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#autoPill{white-space:nowrap}
+@media(max-width:820px){.toolbar{flex-wrap:wrap;height:auto}.viewHead{min-height:0}#logWrap{left:10px;right:10px}}
+</style><script>try{var _t=localStorage.getItem('autosyncTema');if(_t&&_t!=='azul_infinito')document.documentElement.dataset.tema=_t}catch(e){}</script></head><body>
+<aside id=side>
+<div class=accent></div>
+<div id=brandRow><img id=brandLogo alt="Logo Autosync PS5" src="data:image/webp;base64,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"><div id=brand>Autosync<br><span>PS5</span></div></div>
+<div id=tagline>Troféus e saves no Google Drive.</div>
+<nav class=nav>
+<a href="#trofeus" id=navTrofeus class=on>Troféus</a>
+<a href="#saves" id=navSaves>Saves</a>
+<a href="#nuvem" id=navNuvem>Nuvem</a>
+</nav>
+<div id=sideStatus>
+<div><span class="pill warn" id=autoPill>backup automático</span></div>
+<div id=sideAuto>Verificando…</div>
+<div id=sideCloud></div>
+<button id=gear>Configurações</button>
+</div>
+<div id=foot><div class=small style="margin-bottom:4px">Controle: L1/R1 abas</div><span id=credito>Autosync PS5 v1.4.7<br>criado por Bilie<br><span class=base>baseado no Trophy Manager de TMGHD272</span></span></div>
+</aside>
+
+<div id=main>
+<section class="view on" id=viewJogos>
+<div class=viewHead>
+<h2>Troféus</h2>
+<div class=note>Backup automático na ativação.</div>
+<div class=toolbar>
+<input id=query placeholder="Buscar jogo">
+<select id=profile></select>
+<select id=sort><option>Nome (A–Z)</option><option>Progresso</option><option>Quantidade de troféus</option></select>
+<button id=restoreAllBtn class="primary headAction" title="Restaura o backup mais recente de cada jogo">Restaurar todos</button>
+<button id=trophyRefresh title="Recarregar a lista de jogos">&#8635; Atualizar</button>
+</div>
+<div class=card id=restoreAllBox style="display:none">
+<div id=restoreAllText></div>
+<div class=bar><i id=restoreAllBar style="width:0%"></i></div>
+<div class=toolbar style="margin-top:10px"><button id=restoreAllCancel class=danger>Cancelar</button></div>
+</div>
+</div>
+<div id=jogosWrap>
+<div id=games></div>
+</div>
+</section>
+
+<section class=view id=viewSaves>
+<div class=viewHead>
+<h2>Saves</h2>
+<div class=note>Para restaurar seu Save, abra o jogo ao menos uma vez.</div>
+<div class=toolbar>
+<input id=savesQuery placeholder="Buscar jogo">
+<select id=savesProfile></select>
+<select id=savesSort><option>Nome (A–Z)</option><option>Tamanho</option><option>Slots</option></select>
+<button id=savesRestoreAllBtn class="primary headAction" title="Restaura o backup mais recente de cada jogo">Restaurar todos</button>
+<button id=savesRefresh title="Recarregar a lista de saves">&#8635; Atualizar</button>
+</div>
+<div class=card id=savesRestoreAllBox style="display:none">
+<div id=savesRestoreAllText></div>
+<div class=bar><i id=savesRestoreAllBar style="width:0%"></i></div>
+<div class=toolbar style="margin-top:10px"><button id=savesRestoreAllCancel class=danger>Cancelar</button></div>
+</div>
+</div>
+<div id=savesWrap><div id=savesList></div></div>
+</section>
+
+<section class=view id=viewNuvem>
+<div class=viewHead>
+<h2>Nuvem</h2>
+<div class=note id=cloudStatus>Aguardando…</div>
+</div>
+<div id=nuvemScroll>
+<div class=cards>
+<div class=card>
+<h3>Google Drive</h3>
+<div id=googleStatus>...</div>
+<div class=row><button id=googleConnect class=primary>Conectar Google</button><button id=googleLogout class=danger style="display:none">Desconectar</button></div>
+</div>
+<div class=card>
+<h3>Sincronização</h3>
+<div id=syncStatus class=note>…</div>
+<div class=row><button id=cloudSync class=primary>Sincronizar agora</button></div>
+</div>
+</div>
+<div id=cloudLogin><div id=cloudQr></div><div><div id=cloudCode></div><div id=cloudUrl class=note></div><div id=cloudMsg></div></div></div>
+<details id=cloudAdv><summary>Avançado</summary>
+<div class=toolbar><input id=cfgGoogleId placeholder="Client ID do Google (vazio = padrão)"><input id=cfgGoogleSecret type=password placeholder="Segredo do cliente Google"><button id=cfgSave>Salvar</button></div>
+<div class=note>Só para OAuth próprio.</div></details>
+<div class=toolbar><button id=cloudTest>Testar conexão</button></div>
+<pre id=cloudResult></pre>
+</div>
+</section>
+
+<div id=logWrap><div id=savesLive role=status aria-live=polite></div><div id=log></div></div>
+</div>
+
+<div class=modal id=ask><div class=dialogCard role=dialog aria-modal=true aria-labelledby=askTitle><h3 class=dialogTitle id=askTitle></h3><p class=dialogText id=askText></p><div id=askBtns class=dialogBtns></div></div></div>
+<div class=modal id=listModal><div class=dialogCard role=dialog aria-modal=true aria-labelledby=listTitle style="width:620px"><h3 class=dialogTitle id=listTitle></h3><div id=listBody></div><div class=dialogBtns style="margin-top:16px"><button id=listClose>Fechar</button></div></div></div>
+<input type=file id=file accept=.zip hidden>
+<div class=modal id=settings><div class=dialogCard role=dialog aria-modal=true aria-labelledby=settingsTitle>
+<h3 class=dialogTitle id=settingsTitle>Configurações</h3>
+<label>Tema <select id=tema><option value=azul_infinito>Azul infinito</option><option value=ameixa_noturna>Ameixa noturna</option><option value=grafite_quente>Grafite quente</option></select></label>
+<label>Mostrar registro <input id=showLog type=checkbox></label>
+<p class=dialogText>Autosync PS5 v1.4.7 · criado por Bilie<br>Baseado no Trophy Manager de TMGHD272.</p>
+<div class=dialogBtns><button id=saveSet class=primary>Salvar</button><button id=stopPayload class=danger>Parar o payload</button><button id=cancelSet>Cancelar</button></div>
+</div></div>
+<script>/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license, http://www.d-project.com/ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const onConsole=/PlayStation/i.test(navigator.userAgent);
+if(onConsole)document.documentElement.classList.add('tv');
+const TEMAS=['azul_infinito','ameixa_noturna','grafite_quente'];
+function aplicarTema(k){if(!TEMAS.includes(k))k='azul_infinito';
+  if(k==='azul_infinito')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=k;
+  try{localStorage.setItem('autosyncTema',k)}catch(e){}
+  const s=$('tema');if(s)s.value=k}
+try{aplicarTema(localStorage.getItem('autosyncTema')||'azul_infinito')}catch(e){aplicarTema('azul_infinito')}
+$('tema').onchange=()=>aplicarTema($('tema').value);
+const plural=(n,um,muitos)=>n===1?um:muitos;
+// O navegador do PS5 reporta UTC: os horarios do painel seguem o
+// relogio/fuso do console, sincronizados via /time e nos status.
+let tzOffset=null,epochBase=0,clientBase=0,clockReady=false,pendingLog=[];
+const finiteNum=n=>typeof n==='number'&&isFinite(n);
+const PANEL_VERSION='v1.4.7';
+function syncClock(s){
+  if(s&&s.version&&s.version!==PANEL_VERSION){
+    try{if(sessionStorage.getItem('autosyncReload')!==s.version){
+      sessionStorage.setItem('autosyncReload',s.version);
+      location.replace('/?v='+encodeURIComponent(s.version));return false}}catch(e){}}
+  if(!s||!finiteNum(s.epoch)||!finiteNum(s.tz_offset))return false;
+  if(s.epoch<1577836800||s.epoch>4102444800||Math.abs(s.tz_offset)>14*3600)return false;
+  const now=Date.now();if(!finiteNum(now))return false;
+  tzOffset=s.tz_offset;epochBase=s.epoch;clientBase=now;
+  if(!clockReady){clockReady=true;flushLog();
+    if(typeof draw==='function'&&sets.length)draw();
+    if(currentView==='Saves'&&typeof loadSaves==='function')loadSaves()}
+  return true}
+function nowEpoch(){
+  const now=Date.now();
+  if(clockReady&&finiteNum(now))return epochBase+(now-clientBase)/1000;
+  return finiteNum(now)?now/1000:epochBase}
+function localParts(epoch){
+  if(!finiteNum(epoch))epoch=nowEpoch();
+  const p=n=>String(finiteNum(n)?n:0).padStart(2,'0');
+  if(tzOffset===null){
+    const d=new Date(epoch*1000);
+    return{ano:d.getFullYear(),mes:p(d.getMonth()+1),dia:p(d.getDate()),
+      hora:p(d.getHours()),min:p(d.getMinutes()),seg:p(d.getSeconds())}}
+  const d=new Date((epoch+tzOffset)*1000);
+  return{ano:d.getUTCFullYear(),mes:p(d.getUTCMonth()+1),dia:p(d.getUTCDate()),
+    hora:p(d.getUTCHours()),min:p(d.getUTCMinutes()),seg:p(d.getUTCSeconds())}}
+function fmtHora(epoch){const x=localParts(epoch);return x.hora+':'+x.min+':'+x.seg}
+function fmtDataHora(epoch){const x=localParts(epoch);
+  return x.dia+'/'+x.mes+'/'+x.ano+' às '+x.hora+':'+x.min}
+function appendLog(epoch,t){$('log').textContent+=fmtHora(epoch)+'  '+t+'\n';$('log').scrollTop=1e9}
+function flushLog(){
+  const q=pendingLog;pendingLog=[];
+  for(const item of q){
+    const at=clockReady?epochBase-(clientBase-item[0])/1000:item[0]/1000;
+    appendLog(at,item[1])}}
+function log(t){
+  const now=Date.now();
+  if(!clockReady){pendingLog.push([finiteNum(now)?now:0,t]);return}
+  appendLog(nowEpoch(),t)}
+const shortName=n=>String(n||'jogo').split(/\s*[:\-–]\s*/)[0].trim()||'jogo';
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+// Componente unico de dialogo: titulo, texto e botoes na mesma
+// ordem/cores/tamanhos em toda a tela (primario, perigo, neutro;
+// foco padrao no ultimo botao do dialogo, o seguro: Nao/Cancelar). Escape ou
+// tocar fora = ultimo botao. Sem confirm/alert nativos.
+let dialogResolve=null;
+function dialogOpen(){return $('ask').style.display==='flex'||$('settings').style.display==='flex'||$('listModal').style.display==='flex'}
+function openListPopup(title){$('listTitle').textContent=title;$('listModal').style.display='flex'}
+function closeListPopup(){$('listModal').style.display='none';$('listBody').replaceChildren()}
+$('listClose').onclick=closeListPopup;
+$('listModal').addEventListener('click',e=>{if(e.target===$('listModal'))closeListPopup()});
+function askOpen(){return $('ask').style.display==='flex'}
+function navBlocked(){
+  if(askOpen())return true;
+  if($('settings').style.display==='flex')$('settings').style.display='none';
+  return false}
+function askChoice(text,labels,title){return new Promise(r=>{
+  dialogResolve=r;
+  $('askTitle').textContent=title||'Confirmar';
+  $('askText').textContent=text;
+  const box=$('askBtns');box.replaceChildren();
+  labels.forEach((item,i)=>{
+    const label=Array.isArray(item)?item[0]:item;
+    const kind=Array.isArray(item)?item[1]:(i===0?'primary':/apagar|excluir|parar/i.test(label)?'danger':'');
+    const b=el('button',kind,label);b.onclick=()=>dialogDone(i);box.append(b)});
+  $('ask').style.display='flex';box.lastChild.focus()})}
+function dialogDone(v){if(!dialogResolve)return;const r=dialogResolve;dialogResolve=null;
+  $('ask').style.display='none';
+  r(v)}
+$('ask').addEventListener('click',e=>{if(e.target===$('ask'))dialogDone($('askBtns').children.length-1)});
+$('settings').addEventListener('click',e=>{if(e.target===$('settings'))$('settings').style.display='none'});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if($('ask').style.display==='flex')dialogDone($('askBtns').children.length-1);
+  else if($('listModal').style.display==='flex')closeListPopup();
+  else if($('settings').style.display==='flex')$('settings').style.display='none'});
+async function ask(text,opts){opts=opts||{};
+  const labels=[[opts.confirm||'Sim',opts.danger?'danger':'primary'],['Não','']];
+  return await askChoice(text,labels,opts.title)===0}
+async function askInfo(text,title){await askChoice(text,[['Entendi','primary']],title)}
+function post(url,body){return fetch(url,{method:'POST',headers:{'X-TM':'1'},body})}
+async function op(code,arg){const r=await post('/op?c='+code,arg||'');const data=new Uint8Array(await r.arrayBuffer());
+  const t=+r.headers.get('X-R');return{ok:t!==0&&t!==2,data,get text(){return dec.decode(data)}}}
+async function call(path,params,body){const r=await post(path+'?'+new URLSearchParams(params),body);
+  if(!r.ok)throw Error(await r.text()||'A solicitação falhou');return r}
+
+let sets=[],users=[],names={},labels={},installed={},running=[],expanded=null,busy=false,trophyBackupsAll=[],currentView='Jogos';
+const ids=s=>({n:s.npwr,u:s.uid,p:s.ps4?4:5});
+
+function parseList(d){const v=new DataView(d.buffer,d.byteOffset,d.byteLength);let o=2;const out=[];
+  const str=()=>{const n=d[o++];const s=dec.decode(d.subarray(o,o+n));o+=n;return s};
+  const blob=()=>{const n=v.getUint32(o,true);o+=4;const b=d.subarray(o,o+n);o+=n;return b};
+  if(d.length<2)return out;
+  for(let i=v.getUint16(0,true);i>0;i--){const s={npwr:str(),title:str(),uid:str(),user:str()};s.conf=blob();s.meta=blob();s.trp=blob();out.push(s)}
+  return out}
+
+function parsePs5(s){
+  s.name=s.npwr;s.trophies=[];
+  try{const conf=JSON.parse(dec.decode(s.conf)).trophies||[];const meta=s.meta.length?JSON.parse(dec.decode(s.meta)).metadata||{}:{};
+    s.name=(meta.titleMetadata||{}).name||s.npwr;
+    const info={},groups={};for(const t of meta.trophyMetadata||[])info[t.id]=t;for(const g of meta.groupMetadata||[])groups[g.id]=g.name;
+    s.trophies=conf.filter(t=>t.id).sort((a,b)=>a.id<b.id?-1:1).map(t=>({id:parseInt(t.id,10),name:(info[t.id]||{}).name||'Troféu '+t.id,
+      detail:(info[t.id]||{}).detail||'',grade:t.grade||'',hidden:!!t.hidden,group:groups[t.groupId]||t.groupId,known:false,unlocked:false}))
+  }catch(e){log(s.npwr+': definições não lidas')}
+  const rows=trpRows(s.trp);if(!rows)return;
+  for(const t of s.trophies){const r=rows[t.id];if(r){t.known=true;t.unlocked=r.unlocked;t.when=r.unlocked?r.when:null}}}
+
+function trpRows(raw){
+  if(raw.length<0x200||dec.decode(raw.subarray(0,4))!=='T2PD')return;
+  const d=new Uint8Array(raw.length);d.set(raw.subarray(0,0x40));let n=0x40;
+  for(let o=0x40;o<raw.length;o+=0x420){const part=raw.subarray(o,Math.min(o+0x400,raw.length));d.set(part,n);n+=part.length}
+  const v=new DataView(d.buffer),rows={};
+  for(let o=0x40;o+0x60<=n;o+=16){if(v.getUint32(o)!==0x800||v.getUint32(o+4)!==0x50)continue;
+    const us=v.getUint32(o+0x20)*4294967296+v.getUint32(o+0x24);
+    rows[v.getUint32(o+0x10)]={unlocked:!!(v.getUint32(o+0x14)&1),when:us?new Date(us/1000-62135596800000):null}}
+  return rows}
+
+const withTimeout=(promise,ms,what)=>Promise.race([promise,
+  sleep(ms).then(()=>{throw Error('Tempo esgotado carregando '+what+' ('+Math.round(ms/1000)+' s). Toque em Atualizar para tentar de novo.')})]);
+async function load(){
+  log('Carregando os troféus...');
+  trophyStatus('Troféus: carregando a lista de jogos...',true);
+  const keep=expanded&&expanded.npwr+expanded.uid;
+  let list,rec;
+  try{
+    [list,rec]=await Promise.all([
+      withTimeout(op(80),60000,'a lista de troféus do console'),
+      withTimeout(call('/records',{}).then(r=>r.json()),30000,'os registros de troféus')]);
+  }catch(e){
+    trophyStatus('Troféus: não carregou. '+e.message,false);
+    log('Troféus não carregaram: '+e.message);
+    throw e}
+  log('Lista recebida, montando os jogos...');
+  if(!list.ok)log('Lista PS5: '+list.text);
+  users=rec.users;installed={};labels={};for(const[n,[title,label]]of Object.entries(rec.installed)){installed[n]=title;labels[n]=label}
+  const out=(list.ok?parseList(list.data):[]);out.forEach(parsePs5);
+  names={};for(const s of out)if(s.uid)names[s.uid]=s.user;
+  for(const r of rec.rows){const ps4=r.key.startsWith('10:'),npwr=r.key.slice(r.key.indexOf(':')+1);
+    let s=ps4?null:out.find(x=>!x.ps4&&x.uid===r.u&&x.npwr===npwr);
+    if(!s){s={npwr,name:r.name,ps4,uid:r.u,user:names[r.u]||'',title:'',trophies:[]};out.push(s)}
+    s.total=r.total;s.earned=r.earned;s.tracker=r.earned;s.title=s.title||r.title;
+  }
+  const count={};for(const s of out)if(s.uid)count[s.uid]=(count[s.uid]||0)+1;
+  const main=Object.keys(count).sort((a,b)=>count[b]-count[a])[0]||users[0];
+  for(const s of out)if(!s.uid&&main){
+    let uid=main;for(const u of users){if((await backups({npwr:s.npwr,uid:u})).includes('original')){uid=u;break}}
+    s.uid=uid;s.user=names[uid]||'';s.noData=true;for(const t of s.trophies){t.known=true;t.unlocked=false}}
+  for(const s of out){const old=sets.find(x=>x.npwr===s.npwr&&x.uid===s.uid);if(!old)continue;s.icon=old.icon;s.trpDone=false;
+    for(const t of s.trophies){const o=old.trophies.find(x=>x.id===t.id);if(o)t.icon=o.icon}
+    if(s.ps4){s.trophies=old.trophies;s.files=old.files}}
+  sets=out.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  expanded=keep?sets.find(s=>s.npwr+s.uid===keep)||null:null;
+  await updateRunning();drawProfiles();draw();
+  const n5=sets.filter(s=>!s.ps4).length,n4=sets.filter(s=>s.ps4).length;
+  log(n5+' '+plural(n5,'lista','listas')+' de troféus PS5 e '+n4+' PS4');
+  trophyStatus('Troféus: '+(n5+n4)+' '+plural(n5+n4,'jogo carregado','jogos carregados')+'.',false);
+  gameIcons();refreshTrophyBackups();
+  if(expanded)details(expanded).catch(e=>log(e.message))}
+
+async function updateRunning(){const r=await op(36);
+  running=r.ok?[...r.text.matchAll(/title_id=([A-Z]{4}\d{5})/g)].map(m=>m[1]):[]}
+const who=s=>'#'+s.uid;
+const which=s=>'@'+(labels[s.npwr]||0)+','+(s.total||0)+who(s);
+const titleOf=s=>installed[s.npwr]||s.title;
+const isRunning=s=>running.some(t=>t===installed[s.npwr]||t===s.title);
+
+async function backups(s){const r=await call('/backups',{n:s.npwr,u:s.uid});return(await r.text()).split('\n').filter(Boolean)}
+async function refreshTrophyBackups(){
+  try{const text=await(await call('/allbackups',{})).text();
+    trophyBackupsAll=text.split('\n').filter(Boolean).map(l=>{const[npwr,uid,acc,b,ps4,name,mt]=l.split('|');
+      return{npwr,uid,acc,b,ps4:ps4==='1',name,mt:+mt||0}});
+    for(const x of trophyBackupsAll){const own=sets.find(y=>y.npwr===x.npwr&&y.uid===x.uid);x.name=own?own.name:x.name||x.npwr}
+  }catch(e){}
+  if(!busy)draw()}
+const backupsOf=s=>trophyBackupsAll.filter(x=>x.npwr===s.npwr&&x.uid===s.uid);
+function backupSummary(s){const list=backupsOf(s);
+  if(!list.length)return'sem backup ainda';
+  const latest=latestPerGame(list)[0];
+  return list.length+' '+plural(list.length,'backup','backups')+' · último: '+(latest.mt?fmtDataHora(latest.mt):backupName2(latest.b))}
+
+function parseTrp(d){const v=new DataView(d.buffer),files={};if(d.length<0x80||v.getUint32(0)!==0xDCA24D00)return files;
+  const start=d[0x60]>=65&&d[0x60]<=90?0x60:0x40;
+  for(let i=0;i<v.getUint32(0x10)&&start+(i+1)*0x40<=d.length;i++){const e=start+i*0x40;
+    const name=dec.decode(d.subarray(e,e+32)).split('\0')[0].toUpperCase();
+    const pos=Number(v.getBigUint64(e+32)),len=Number(v.getBigUint64(e+40));
+    if(pos+len<=d.length)files[name]=d.subarray(pos,pos+len)}
+  return files}
+const url=b=>URL.createObjectURL(new Blob([b],{type:'image/png'}));
+
+function applyLive(s,text){
+  const rows=[];const all=s.total>0&&s.earned===s.total,none=s.earned===0;
+  for(const line of text.split('\n')){const p=line.split('|');if(p.length<8||p[0]!=='T')continue;
+    const refused=p[2]==='-1',us=+p[8]||0,old=s.trophies.find(t=>t.id===+p[1]);
+    rows.push({id:+p[1],name:p[6]||(old&&old.name)||'Troféu oculto',detail:p[7]||(old&&old.detail)||'',group:p[5]==='-1'?'':p[5],grade:['','P','G','S','B'][+p[3]]||'',hidden:p[4]!=='0'||!!(old&&old.hidden),
+      known:!refused||all||none,unlocked:refused?all:p[2]!=='0',live:true,when:p[2]==='1'&&us?new Date(us/1000-62135596800000):null,
+      icon:(s.trophies.find(t=>t.id===+p[1])||{}).icon})}
+  if(!rows.length)return false;
+  s.trophies=rows.sort((a,b)=>a.id-b.id);
+  if(rows.every(t=>t.known))s.earned=rows.filter(t=>t.unlocked).length;
+  return true}
+
+let ps4Queue=Promise.resolve();
+function oneAtATime(fn){const p=ps4Queue.then(fn);ps4Queue=p.catch(()=>{});return p}
+async function readPs4(s){
+  const key='ps4b_'+s.uid+'_'+s.npwr;let cached=null;try{cached=localStorage.getItem(key)}catch(e){}
+  if(!s.trophies.length&&cached)applyLive(s,cached);
+  let r=isRunning(s)?await op(82,'probe:ps4list'+which(s)):null;
+  if(!r||!r.ok||!r.text.startsWith('NPLIST\n'))r=await op(82,'probe:ps4sysread:'+s.npwr+who(s));
+  if(r.ok&&r.text.startsWith('NPLIST\n')&&applyLive(s,r.text)){log('Lidos '+s.trophies.length+' '+plural(s.trophies.length,'troféu','troféus')+' de '+s.name);try{localStorage.setItem(key,r.text)}catch(e){}}
+  else{s.trpDone=false;log(s.name+' não lido: '+r.text.slice(0,200))}}
+
+async function trp(s){if(!s.files){const r=await post('/trp?n='+s.npwr);s.files=r.ok?parseTrp(new Uint8Array(await r.arrayBuffer())):{}}
+  if(!s.icon&&s.files['ICON0.PNG'])show(s,url(s.files['ICON0.PNG']))}
+let filling=false;
+async function gameIcons(){if(filling)return;filling=true;
+  for(const s of sets){while(busy)await sleep(500);try{if(s.ps4)await trp(s);else await setIcon(s)}catch(e){}}
+  filling=false}
+
+async function details(s){
+  if(s.trpDone)return;s.trpDone=true;
+  if(s.ps4){
+    await trp(s);
+    await oneAtATime(()=>readPs4(s));
+    if(!s.trophies.length){const all=s.earned===s.total,none=s.earned===0;
+      s.trophies=Array.from({length:s.total||0},(_,i)=>({id:i,name:'Troféu '+i,detail:'',grade:'',known:all||none,unlocked:all}))}
+    for(const t of s.trophies){const f=s.files['TROP'+String(t.id).padStart(3,'0')+'.PNG'];if(f&&!t.icon)t.icon=url(f)}
+    draw();return}
+  draw();
+  await setIcon(s);
+  for(const t of s.trophies){if(expanded!==s){s.trpDone=false;return}
+    if(!t.icon){const r=await op(81,s.npwr+'|trop'+String(t.id).padStart(4,'0')+'.png');if(r.ok&&r.data.length){show(t,url(r.data))}}}}
+
+async function setIcon(s){if(s.icon||s.ps4)return;
+  for(const n of ['icon0_en-US.png','icon0.png']){const r=await op(81,s.npwr+'|'+n);if(r.ok&&r.data.length){show(s,url(r.data));return}}}
+
+function picture(o){if(!o.icon)return el('div','ph');const i=el('img','');i.alt='';i.src=o.icon;return i}
+function show(o,u){o.icon=u;if(o.img&&o.img.isConnected){const i=picture(o);o.img.replaceWith(i);o.img=i}}
+function drawProfiles(){const p=$('profile'),was=p.value;p.textContent='';p.append(new Option('Todos os perfis',''));
+  for(const u of [...new Set(sets.map(s=>s.uid))])p.append(new Option(profileLabel(u),u));p.value=[...p.options].some(o=>o.value===was)?was:''}
+function counts(s){const known=s.trophies.length&&s.trophies.every(t=>t.known);
+  return[!s.ps4&&known?s.trophies.filter(t=>t.unlocked).length:s.earned,s.trophies.length||s.total||0]}
+function progress(s){const[got,total]=counts(s);return total?(got??'—')+'/'+total:'—'}
+const share=s=>{const[got,total]=counts(s);return total?(got||0)/total:0};
+const tag=s=>el('span','tag'+(s.ps4?' p4':''),s.ps4?'PS4':'PS5');
+function button(text,fn,off,cls){const b=el('button',cls||'',text);b.disabled=busy||!!off;b.onclick=()=>run(fn);return b}
+const concealed=t=>t.hidden&&!(t.known&&t.unlocked);
+const nameOf=t=>concealed(t)?'Troféu oculto':t.name;
+function dateBR(d){return fmtDataHora(d.getTime()/1000)}
+
+function draw(){
+  const q=$('query').value.toLowerCase(),u=$('profile').value,g=$('games'),by=$('sort').selectedIndex;
+  const wrap=$('jogosWrap'),top=wrap.scrollTop;g.textContent='';
+  const view=sets.filter(s=>(!u||s.uid===u)&&(!q||(s.name+' '+s.npwr+' '+(s.ps4?'ps4':'ps5')).toLowerCase().includes(q)));
+  const order=by===1?(a,b)=>share(b)-share(a):by===2?(a,b)=>counts(b)[1]-counts(a)[1]:(a,b)=>a.name.localeCompare(b.name,'pt-BR');
+  view.sort((a,b)=>isRunning(b)-isRunning(a)||order(a,b));
+  if(!view.length)g.append(el('div','card',sets.length?'Nenhum jogo encontrado.':'Carregando os troféus...'));
+  for(const s of view){
+    const open=s===expanded;
+    const card=el('div','game');
+    const row=el('div','row');
+    const pick=el('button','pick');
+    pick.title=open?'Fechar os troféus de '+s.name:'Ver os troféus de '+s.name;
+    const txt=el('div','grow'),line=el('div','line');
+    line.append(tag(s),el('span','name',s.name));
+    const pct=Math.round(share(s)*100);
+    const bar=el('div','bar'),fill=el('i');fill.style.width=pct+'%';bar.append(fill);
+    txt.append(line,el('div','count',pct+'% · '+progress(s)+' '+plural(counts(s)[1],'troféu','troféus')+(isRunning(s)?' · em execução':'')),bar,
+      el('div','small',(names[s.uid]||s.uid)+' · '+s.npwr),
+      el('div','bkCount',backupSummary(s)));
+    s.img=picture(s);pick.append(s.img,txt,el('span','chev',open?'▾':'▸'));
+    pick.onclick=()=>{expanded=open?null:s;draw();
+      if(expanded)details(s).catch(e=>log(e.message))};
+    const btns=el('div','gameBtns');
+    btns.append(button('Criar backup',()=>backup(s),false,'primary'),
+      button('Restaurar backup',()=>showBackups(s)));
+    row.append(pick,btns);card.append(row);
+    if(open){
+      const list=el('div','trophyList');
+      if(s.trophies.length){const gc=el('div','gradeCounts');
+        for(const[grade,label]of[['P','Platina'],['G','Ouro'],['S','Prata'],['B','Bronze']]){
+          const all=s.trophies.filter(t=>t.grade===grade);
+          if(all.length)gc.append(el('span',grade,label+' '+all.filter(t=>t.known&&t.unlocked).length+'/'+all.length))}
+        if(gc.children.length)list.append(gc)}
+      if(s.trophies.length&&s.trophies.every(t=>t.known)&&s.tracker>counts(s)[0])
+        list.append(el('div','note','Total no console: '+s.tracker+'. Sincronize no PS5.'));
+      if(!onConsole){const acts=el('div','toolbar');
+        acts.append(button('Importar backup',()=>{$('file').value='';$('file').click()}),
+          button('Exportar backup',()=>exportZip(s)));
+        list.append(acts)}
+      for(const t of s.trophies){
+        const covered=concealed(t),pic=picture(covered?{}:t);t.img=covered?null:pic;
+        const unlocked=t.known&&t.unlocked;
+        const trow=el('div','row trow'+(t.grade?' g'+t.grade:'')+(unlocked?'':' locked'));
+        const ttxt=el('div','grow'),side=el('div','side');
+        ttxt.append(el('div','name',nameOf(t)));
+        if(!covered&&t.detail)ttxt.append(el('div','detail',t.detail));
+        ttxt.append(el('div','small',!t.group||t.group==='default'?'Jogo base':t.group));
+        const state=!t.known?'—':t.unlocked?(t.notOnConsole?'Não está no console':'✓ Desbloqueado'):'Bloqueado';
+        if(t.grade)side.append(el('span','gradePill '+t.grade,{P:'Platina',G:'Ouro',S:'Prata',B:'Bronze'}[t.grade]||''));
+        side.append(el('div','state'+(unlocked?' ok':''),state));
+        if(unlocked&&t.when)side.append(el('div','small',dateBR(t.when)));
+        trow.append(pic,ttxt,side);list.append(trow)}
+      if(!s.trophies.length)list.append(el('div','row small',s.ps4?'Lendo os troféus...':'Nenhum troféu'));
+      card.append(list)}
+    g.append(card)}
+  wrap.scrollTop=top}
+
+async function run(fn){if(busy)return;busy=true;draw();try{await fn()}catch(e){log(e.message)}busy=false;draw()}
+
+async function closeGames(){await updateRunning();
+  for(const t of running){log('Fechando '+t+'...');const r=await op(37,t);
+    if(!r.ok){log('Não foi possível fechar '+t+'. Feche no PS5 e tente de novo.');return false}}
+  if(running.length)await sleep(3000);await updateRunning();return true}
+
+let logOn=false;try{logOn=localStorage.getItem('showLog')==='1'}catch(e){}
+// Linha de fase ao vivo compartilhada (trofeus e saves, mesmo
+// comportamento): pilula acima do registro, linha final fica 10 s.
+const liveState={saves:{text:'',running:false,until:0},trophy:{text:'',running:false,until:0}};
+let savesLiveUntil=0;
+const logBox=()=>{const live=$('savesLive');
+  const cur=liveState.trophy.running?liveState.trophy:
+    liveState.saves.running?liveState.saves:
+    liveState.trophy.until>liveState.saves.until?liveState.trophy:liveState.saves;
+  live.textContent=cur.text;
+  live.style.display=cur.text?'flex':'none';
+  live.classList.toggle('running',cur.running);
+  $('log').style.display=logOn?'block':'none';
+  const show=logOn||liveState.saves.running||liveState.trophy.running||
+    Date.now()<Math.max(liveState.saves.until,liveState.trophy.until,savesLiveUntil);
+  $('logWrap').style.display=show?'flex':'none';
+  $('log').scrollTop=1e9};
+function savesStatus(line,running){liveState.saves.text=line||'';
+  liveState.saves.running=!!running;
+  if(!running&&line)liveState.saves.until=Date.now()+10000;logBox()}
+function trophyStatus(line,running){liveState.trophy.text=line||'';
+  liveState.trophy.running=!!running;
+  if(!running&&line)liveState.trophy.until=Date.now()+10000;logBox()}
+let trophyTimer=null;
+async function pollTrophy(){
+  let s;
+  try{s=await(await call('/trophy/status',{})).json()}
+  catch(e){trophyTimer=setTimeout(pollTrophy,2000);return}
+  syncClock(s);trophyStatus(s.line||'',s.running);
+  if(s.running)trophyTimer=setTimeout(pollTrophy,2000);
+  else{log(s.line||'Troféus: operação terminada.');refreshTrophyBackups()}}
+logBox();
+$('gear').onclick=()=>{$('showLog').checked=logOn;$('settings').style.display='flex'};
+$('cancelSet').onclick=()=>$('settings').style.display='none';
+$('stopPayload').onclick=async()=>{$('settings').style.display='none';
+  log('Parar o payload: para usar de novo, envie o payload outra vez.');
+  if(!await ask('Parar o payload?',{title:'Parar o payload',confirm:'Parar',danger:true}))return;
+  try{await call('/stop',{});log('Payload parado')}catch(e){log(e.message)}};
+$('saveSet').onclick=()=>{logOn=$('showLog').checked;try{localStorage.setItem('showLog',logOn?'1':'0')}catch(e){}logBox();
+  $('settings').style.display='none'};
+
+const stamp=()=>{const x=localParts(nowEpoch());return''+x.ano+x.mes+x.dia+'-'+x.hora+x.min+x.seg};
+async function backup(s){
+  if(!clockReady){try{syncClock(await(await call('/time',{})).json())}catch(e){}}
+  const anteriores=(await backups(s)).filter(b=>/^\d{8}-\d{6}$/.test(b));
+  let prune=0;
+  if(anteriores.length){
+    const escolha=await askChoice('Backup de '+shortName(s.name)+'. Manter anteriores?',
+      [['Manter','primary'],['Apagar anteriores','danger'],['Cancelar','']],'Criar backup de troféus');
+    if(escolha===2)return;
+    prune=escolha===1?1:0;
+  }else if(!await ask('Fazer backup de '+shortName(s.name)+'?',{title:'Criar backup de troféus',confirm:'Fazer backup'}))return;
+  const b=stamp();
+  trophyStatus('Troféus: criando backup de '+s.name+'...',true);
+  const r=await(await call('/save',{...ids(s),b,prune,g:s.name})).json().catch(()=>({}));
+  log('Backup salvo no console: '+backupName2(b)+' ('+s.name+')'+(prune?' (anteriores serão apagados depois do envio)':''));
+  if(r.prune){trophyStatus('Troféus: sincronizando o backup novo de '+s.name+' antes de apagar os anteriores...',true);
+    clearTimeout(trophyTimer);trophyTimer=setTimeout(pollTrophy,1500)}
+  else trophyStatus('Troféus: backup de '+s.name+' salvo no console ('+backupName2(b)+').',false);
+  refreshTrophyBackups()}
+
+async function restore(s,b){
+  log('Restaurar troféus: '+s.name+' · '+backupName2(b)+' · perfil '+s.uid+'. Jogo em execução será fechado.');
+  if(!await ask('Restaurar '+shortName(s.name)+'?',{title:'Restaurar backup de troféus',confirm:'Restaurar'}))return;
+  trophyStatus('Troféus: restaurando '+backupName2(b)+' de '+s.name+'...',true);
+  if(!await closeGames())return;
+  await call('/restore',{...ids(s),b});
+  const done='Troféus: '+s.name+' restaurado ('+backupName2(b)+'). '+(s.ps4?'Abra o jogo para carregá-los.':'Reabra o jogo; reinicie o console só se ele ainda mostrar os troféus antigos.');
+  trophyStatus(done,false);log(done);
+  await load()}
+
+function backupName2(b){const m=b.match(/^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)/);
+  if(b==='original')return'Original';if(b==='auto')return'Automático';
+  return m?m[3]+'/'+m[2]+'/'+m[1]+' às '+m[4]+':'+m[5]:b}
+
+// Apagar backup de trofeu: console + Drive, confirmacao nomeada
+// (original exige o botao nomeando o ORIGINAL).
+async function deleteTrophyBackup(s,b){
+  const nome=backupName2(b);
+  log('Apagar backup de troféus: '+s.name+' · '+nome+' · console e Google Drive. Sem volta.');
+  const ok=await ask('Apagar backup'+(b==='original'?' ORIGINAL':b==='auto'?' automático':'')+' de '+shortName(s.name)+'?',
+    {title:'Apagar backup de troféus',confirm:'Apagar',danger:true});
+  if(!ok)return false;
+  trophyStatus('Troféus: apagando o backup '+nome+' de '+s.name+'...',true);
+  const r=await(await call('/delete',{...ids(s),b})).json().catch(()=>({}));
+  const where=r.drive===1?'apagado do console e do Google Drive':
+    r.drive===-1?'apagado do console (sem conta Google conectada, a cópia da nuvem não foi tocada)':
+    'apagado do console (ele não estava na pasta PS5-Trophy-Backups do Drive)';
+  const line='Troféus: backup '+nome+' de '+s.name+' '+where+'.';
+  trophyStatus(line,false);log(line);
+  refreshTrophyBackups();
+  return true}
+
+async function showBackups(s){
+  openListPopup('Backups de '+shortName(s.name));
+  const body=$('listBody');body.replaceChildren(el('div','note','Carregando...'));
+  let all=[];
+  try{all=(await backups(s)).filter(b=>b!=='import'&&b!=='export').sort().reverse()}
+  catch(e){body.replaceChildren(el('div','note',e.message));return}
+  body.replaceChildren();
+  if(!all.length)body.append(el('div','note','Nenhum backup ainda.'));
+  for(const b of all){
+    const row=el('div','bkRow');
+    const info=el('div','grow');
+    const meta=backupsOf(s).find(x=>x.b===b);
+    info.append(el('div','name',meta&&meta.mt&&/^\d{8}-\d{6}$/.test(b)?fmtDataHora(meta.mt):backupName2(b)),
+      el('div','small',s.npwr+' · perfil #'+s.uid+(b==='original'?' · backup original':b==='auto'?' · backup automático':'')));
+    const btns=el('div','gameBtns');
+    const rst=el('button','primary','Restaurar');
+    rst.onclick=()=>run(async()=>{closeListPopup();await restore(s,b)});
+    btns.append(rst);
+    if(!onConsole){const exp=el('button','','Exportar');
+      exp.onclick=()=>run(()=>packZip(s,b));btns.append(exp)}
+    const del=el('button','danger','Apagar');
+    del.onclick=()=>run(async()=>{if(await deleteTrophyBackup(s,b))await showBackups(s)});
+    btns.append(del);
+    row.append(info,btns);body.append(row)}}
+
+function stateFiles(s){const n=s.npwr;return s.ps4?['trophy/data/'+n+'/trophy.img','trophy/data/'+n+'/sealedkey']:
+  ['np_uds/nobackup/stats/'+n+'/stats.dat','np_uds/nobackup/data/'+n+'/events.dat','np_uds/nobackup/events/'+n+'/events.dat','trophy2/nobackup/data/'+n+'/TRPTITLE.DAT']}
+const flat=f=>f.replaceAll('/','_');
+
+const crcTable=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function crc(d){let c=~0;for(const x of d)c=crcTable[(c^x)&255]^(c>>>8);return(~c)>>>0}
+function zipStore(files){const parts=[],dir=[];let pos=0;
+  const rec=(len,fill)=>{const b=new Uint8Array(len);fill(new DataView(b.buffer));return b};
+  for(const[name,data]of files){const n=enc.encode(name),c=crc(data);
+    const h=rec(30,v=>{v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,0x21,true);v.setUint32(14,c,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true)});
+    dir.push(rec(46,v=>{v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(14,0x21,true);v.setUint32(16,c,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,n.length,true);v.setUint32(42,pos,true)}),n);
+    parts.push(h,n,data);pos+=30+n.length+data.length}
+  const size=dir.reduce((a,b)=>a+b.length,0);
+  const end=rec(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,size,true);v.setUint32(16,pos,true)});
+  return new Blob([...parts,...dir,end])}
+async function unzip(d){const v=new DataView(d.buffer),files={};let e=d.length-22;
+  while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('Não é um arquivo zip');
+  let p=v.getUint32(e+16,true);
+  for(let i=v.getUint16(e+10,true);i>0;i--){const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),lo=v.getUint32(p+42,true);
+    const name=dec.decode(d.subarray(p+46,p+46+nl)).replaceAll('\\','/');
+    const at=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);let data=d.subarray(at,at+size);
+    if(method===8){if(!window.DecompressionStream)throw Error('Este navegador não abre esse zip. Use o navegador do computador ou do celular.');
+      data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+    else if(method!==0)throw Error('Zip não suportado');
+    files[name]=data;p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true)}
+  return files}
+
+function accountId(uid){const own=sets.find(x=>x.uid===uid&&!x.ps4&&x.trp&&x.trp.length>=0x20C);
+  return own?Array.from(own.trp.subarray(0x200,0x208),b=>b.toString(16).padStart(2,'0')).join(''):uid}
+function profileLabel(uid){const a=accountId(uid);return(names[uid]||uid)+(a===uid?'':' ('+a+')')}
+
+function backupName(s){
+  const acc=accountId(s.uid);
+  let h=2166136261;for(const b of (!s.ps4&&s.trp)||enc.encode(s.trophies.filter(t=>t.unlocked).map(t=>t.id).join(',')))h=Math.imul(h^b,16777619)>>>0;
+  return s.npwr+'_'+acc+'_'+stamp()+'_'+h.toString(16).padStart(8,'0')+'.zip'}
+
+async function exportZip(s){
+  await call('/save',{...ids(s),b:'export'});await packZip(s,'export')}
+async function packZip(s,b){
+  const out=[],have=[],missing=[];let tracker=false;
+  const get=async f=>{const r=await post('/file?'+new URLSearchParams({...ids(s),b,f}));return r.ok?new Uint8Array(await r.arrayBuffer()):null};
+  for(const rel of stateFiles(s)){const d=await get(flat(rel));if(d){out.push([rel,d]);have.push(rel)}else missing.push(rel)}
+  const db=await get('tracker.db');if(db){out.push(['tracker.db',db]);tracker=true}
+  out.push(['manifest.json',enc.encode(JSON.stringify({Game:s.name,Npwr:s.npwr,User:s.uid,Account:accountId(s.uid),Ps4:s.ps4||false,Files:have,Missing:missing,Tracker:tracker,
+    Unlocked:s.trophies.some(t=>t.known)?s.trophies.filter(t=>t.known&&t.unlocked).map(t=>t.id):null}))]);
+  const a=el('a');a.href=URL.createObjectURL(zipStore(out));a.download=backupName(s);document.body.append(a);a.click();a.remove();
+  log('Backup exportado: '+a.download)}
+
+async function importZip(s,file){
+  const z=await unzip(new Uint8Array(await file.arrayBuffer()));
+  if(!z['manifest.json'])throw Error('Não é um backup de troféus');
+  const m=JSON.parse(dec.decode(z['manifest.json']).replace(/^\uFEFF/,''));
+  if(m.Npwr!==s.npwr||m.Ps4!==!!s.ps4){log('Esse backup é de '+m.Game+' ('+m.Npwr+')');return}
+  const allowed=stateFiles(s);
+  if(m.Files.concat(m.Missing).some(f=>!allowed.includes(f))||m.Files.some(f=>!z[f]))throw Error('Backup danificado ou com arquivos inesperados');
+  await call('/put',{...ids(s),b:'import',f:'clear'});
+  for(const f of m.Files)await call('/put',{...ids(s),b:'import',f:flat(f)},z[f]);
+  if(m.Tracker&&z['tracker.db'])await call('/put',{...ids(s),b:'import',f:'tracker.db'},z['tracker.db']);
+  const trp=z['trophy2/nobackup/data/'+s.npwr+'/TRPTITLE.DAT'],to=accountId(s.uid);
+  const from=trp&&trp.length>=0x20C?Array.from(trp.subarray(0x200,0x208),b=>b.toString(16).padStart(2,'0')).join(''):m.Account||'';
+  const other=m.User!==s.uid||(from.length===16&&to.length===16&&from!==to);
+  log(other?'Importar troféus: backup de outra conta para '+profileLabel(s.uid)+'.':'Importar troféus: '+s.name+'.');
+  await restore(s,'import')}
+
+// "Restaurar todos": o backup mais recente de cada jogo/perfil.
+// Mais recente = maior mtime dos arquivos do backup (campo extra do
+// /allbackups); sem mtime, vale o nome: datado > automático > original.
+function backupRank(x){
+  const kind=/^\d{8}-\d{6}$/.test(x.b)?3:x.b==='auto'?2:x.b==='original'?1:0;
+  return[x.mt||0,kind,x.b]}
+function latestPerGame(all){
+  const by=new Map();
+  for(const x of all){
+    const key=x.npwr+'|'+x.uid+'|'+(x.ps4?'4':'5'),cur=by.get(key);
+    if(!cur){by.set(key,x);continue}
+    const a=backupRank(x),c=backupRank(cur);
+    if(a[0]>c[0]||(a[0]===c[0]&&(a[1]>c[1]||(a[1]===c[1]&&a[2]>c[2]))))by.set(key,x)}
+  return[...by.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')||a.uid.localeCompare(b.uid))}
+
+async function restoreAll(all){
+  const picks=latestPerGame(all);
+  if(!picks.length){await askInfo('Nenhum backup para restaurar.','Restaurar todos');return}
+  log('Restaurar todos: backup mais recente de cada jogo; estado atual será substituído e jogo em execução será fechado.');
+  if(!await ask('Restaurar '+picks.length+' '+plural(picks.length,'jogo','jogos')+'?',{title:'Restaurar todos',confirm:'Restaurar'}))return;
+  if(!await closeGames())return;
+  const box=$('restoreAllBox'),text=$('restoreAllText'),bar=$('restoreAllBar'),cancel=$('restoreAllCancel');
+  box.style.display='block';cancel.style.display='';cancel.disabled=false;
+  let stopped=false;cancel.onclick=()=>{stopped=true;cancel.disabled=true;text.textContent='Cancelando depois do jogo atual...'};
+  let ok=0;const failed=[];
+  for(let i=0;i<picks.length;i++){
+    const x=picks[i],s={npwr:x.npwr,uid:x.uid,ps4:x.ps4,name:x.name,trophies:[]};
+    text.textContent='Restaurando '+(i+1)+' de '+picks.length+': '+x.name+' ('+backupName2(x.b)+')';
+    trophyStatus('Troféus: '+text.textContent+'...',true);
+    bar.style.width=Math.round(i/picks.length*100)+'%';
+    try{await call('/restore',{...ids(s),b:x.b});ok++;log('Restaurado: '+backupName2(x.b)+' · '+x.name)}
+    catch(e){failed.push(x.name);log('Falhou ao restaurar '+x.name+': '+e.message)}
+    if(stopped)break}
+  bar.style.width='100%';cancel.style.display='none';
+  const done=ok+failed.length;
+  text.textContent=(stopped?'Restauração cancelada. ':'Restauração concluída. ')+
+    ok+' de '+picks.length+' '+plural(picks.length,'jogo restaurado','jogos restaurados')+
+    (failed.length?'; '+plural(failed.length,'falhou 1','falharam '+failed.length)+': '+failed.join(', '):'')+
+    (stopped&&done<picks.length?'; '+(picks.length-done)+' '+plural(picks.length-done,'não foi tentado','não foram tentados'):'')+
+    '. Reabra os jogos; reinicie o console só se algum ainda mostrar os troféus antigos.';
+  trophyStatus('Troféus: '+text.textContent,false);
+  log(text.textContent);
+  await load()}
+
+// ---- Saves (separado dos trofeus) ----
+const fmtSize=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GB':n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?(n/1024).toFixed(0)+' KB':n+' B';
+let savesTimer=null,savesData=null,expandedSave=null;
+async function loadSaves(){
+  let s;
+  try{s=await(await call('/saves/list',{})).json()}catch(e){savesStatus('Saves: '+e.message,false);log('Saves: '+e.message);return}
+  savesData=s;
+  syncClock(s);savesStatus(s.line||'',s.running);
+  const sel=$('savesProfile'),was=sel.value;sel.textContent='';
+  sel.append(new Option('Todos os perfis',''));
+  for(const prof of s.profiles||[])sel.append(new Option(prof.name,prof.uid));
+  sel.value=[...sel.options].some(o=>o.value===was)?was:'';
+  renderSaves();
+  clearTimeout(savesTimer);
+  if(s.running)savesTimer=setTimeout(pollSaves,2000);
+}
+function renderSaves(){
+  const s=savesData;if(!s)return;
+  const q=($('savesQuery').value||'').toLowerCase(),u=$('savesProfile').value,by=$('savesSort').selectedIndex;
+  const list=$('savesList');list.replaceChildren();
+  let anyGame=false;
+  for(const prof of s.profiles||[]){
+    if(u&&prof.uid!==u)continue;
+    const games=prof.games.filter(g=>!q||((g.game||'')+' '+g.title_id).toLowerCase().includes(q)).slice();
+    games.sort((a,b)=>by===1?b.total_size-a.total_size:by===2?b.slots.length-a.slots.length:(a.game||a.title_id).localeCompare(b.game||b.title_id,'pt-BR'));
+    if(!games.length)continue;
+    anyGame=true;
+    list.append(el('div','profHead',prof.name));
+    for(const g of games){
+      const key=prof.uid+'|'+g.title_id,open=expandedSave===key;
+      const card=el('div','game');
+      const row=el('div','row');
+      const pick=el('button','pick');
+      const gname=g.game&&g.game!==g.title_id?g.game:g.title_id;
+      pick.title=open?'Fechar os slots de '+gname:'Ver os slots de '+gname;
+      const img=el('img','');img.alt='';img.src='/saves/icon?t='+encodeURIComponent(g.title_id);
+      img.onerror=()=>{const ph=el('div','ph');img.replaceWith(ph)};
+      const txt=el('div','grow'),line=el('div','line');
+      line.append(el('span','tag'+(g.ps4?' p4':''),g.ps4?'PS4':'PS5'),el('span','name',gname));
+      const mine=(s.backups||[]).filter(b=>b.title_id===g.title_id&&b.uid===prof.uid);
+      const last=mine.slice().sort((a,b)=>b.mtime-a.mtime)[0];
+      txt.append(line,
+        el('div','count',g.slots.length+' '+plural(g.slots.length,'slot','slots')+' · '+fmtSize(g.total_size)+(g.running?' · em execução':'')),
+        el('div','small',prof.name+' · '+g.title_id),
+        el('div','bkCount',mine.length?mine.length+' '+plural(mine.length,'backup','backups')+' · último: '+fmtDataHora(last.mtime):'sem backup ainda'));
+      pick.append(img,txt,el('span','chev',open?'▾':'▸'));
+      pick.onclick=()=>{expandedSave=open?null:key;const l=card.querySelector('.trophyList');if(l)l.style.display=open?'none':'';pick.querySelector('.chev').textContent=open?'▸':'▾'};
+      const btns=el('div','gameBtns');
+      const btn=el('button','primary','Criar backup');
+      btn.disabled=!!g.running||!!s.running;
+      btn.onclick=()=>run(async()=>{
+        const anteriores=(s.backups||[]).filter(b=>b.title_id===g.title_id&&b.uid===prof.uid&&!b.safety);
+        let prune=0;
+        if(anteriores.length){
+          const escolha=await askChoice('Backup de '+shortName(g.game)+'. Manter anteriores?',
+            [['Manter','primary'],['Apagar anteriores','danger'],['Cancelar','']],'Criar backup de save');
+          if(escolha===2)return;
+          prune=escolha===1?1:0;
+        }else if(!await ask('Fazer backup de '+shortName(g.game)+'?',{title:'Criar backup de save',confirm:'Fazer backup'}))return;
+        await call('/saves/backup',{u:prof.uid,t:g.title_id,p:g.ps4?4:5,prune});
+        log('Backup de save iniciado: '+g.game+(prune?' (anteriores serão apagados depois do envio)':''));
+        loadSaves();
+      });
+      const rst=el('button','','Restaurar backup');
+      rst.disabled=!!s.running;
+      rst.onclick=()=>showSaveBackups(prof,g);
+      btns.append(btn,rst);
+      row.append(pick,btns);
+      card.append(row);
+      {
+        const list2=el('div','trophyList');if(!open)list2.style.display='none';
+        for(const x of g.slots){
+          const srow=el('div','row trow');
+          const stxt=el('div','grow');
+          stxt.append(el('div','name',x.name),el('div','small',fmtSize(x.size)));
+          srow.append(stxt);list2.append(srow)}
+        if(!g.slots.length)list2.append(el('div','row small','Nenhum slot'));
+        card.append(list2)}
+      list.append(card);
+    }
+  }
+  if(!anyGame)list.append(el('div','card','Nenhum save encontrado.'))
+}
+$('savesQuery').oninput=renderSaves;$('savesProfile').onchange=renderSaves;$('savesSort').onchange=renderSaves;
+// Restaurar todos (Saves): mesmo molde dos Trofeus — backup mais
+// recente de cada jogo/perfil, um por vez, com progresso e cancelar.
+async function restoreAllSaves(){
+  const s=savesData;if(!s){await loadSaves();return}
+  const by=new Map();
+  for(const b of s.backups||[]){if(b.safety)continue;const k=b.uid+'|'+b.title_id;
+    if(!by.has(k)||b.mtime>by.get(k).mtime)by.set(k,b)}
+  const picks=[...by.values()].sort((a,b)=>(a.game||a.title_id).localeCompare(b.game||b.title_id,'pt-BR'));
+  if(!picks.length){await askInfo('Nenhum backup para restaurar.','Restaurar todos');return}
+  log('Restaurar todos os saves: backup mais recente de cada jogo. Para restaurar seu Save, abra o jogo ao menos uma vez.');
+  if(!await ask('Restaurar '+picks.length+' '+plural(picks.length,'jogo','jogos')+'?',{title:'Restaurar todos',confirm:'Restaurar'}))return;
+  const box=$('savesRestoreAllBox'),text=$('savesRestoreAllText'),bar=$('savesRestoreAllBar'),cancel=$('savesRestoreAllCancel');
+  box.style.display='block';cancel.style.display='';cancel.disabled=false;
+  let stopped=false;cancel.onclick=()=>{stopped=true;cancel.disabled=true;text.textContent='Cancelando depois do jogo atual...'};
+  let ok=0;const failed=[];
+  for(let i=0;i<picks.length;i++){
+    const b=picks[i],nome=b.game||b.title_id;
+    text.textContent='Restaurando '+(i+1)+' de '+picks.length+': '+nome;
+    savesStatus('Saves: '+text.textContent+'...',true);
+    bar.style.width=Math.round(i/picks.length*100)+'%';
+    try{
+      await call('/saves/restore',{u:b.uid,f:b.file});
+      let line='',running=true;
+      for(let t=0;t<600&&running;t++){await sleep(1000);
+        const st=await(await call('/saves/status',{})).json();
+        line=st.line||'';running=!!st.running}
+      if(running||/falh|erro/i.test(line))throw new Error(line||'tempo esgotado');
+      ok++;log('Save restaurado: '+nome);
+    }catch(e){failed.push(nome);log('Falhou ao restaurar save de '+nome+': '+e.message)}
+    if(stopped)break}
+  bar.style.width='100%';cancel.style.display='none';
+  text.textContent=(stopped?'Restauração cancelada. ':'Restauração concluída. ')+
+    ok+' de '+picks.length+' '+plural(picks.length,'jogo restaurado','jogos restaurados')+
+    (failed.length?'; falharam: '+failed.join(', '):'')+'.';
+  savesStatus('Saves: '+text.textContent,false);
+  log(text.textContent);
+  await loadSaves()}
+$('savesRestoreAllBtn').onclick=()=>run(restoreAllSaves);
+function showSaveBackups(prof,g){
+  const s=savesData||{backups:[]};
+  const gname=g.game&&g.game!==g.title_id?g.game:g.title_id;
+  openListPopup('Backups de '+shortName(gname));
+  const body=$('listBody');body.replaceChildren();
+  const mine=(s.backups||[]).filter(b=>b.title_id===g.title_id&&b.uid===prof.uid)
+    .sort((a,b)=>b.mtime-a.mtime);
+  if(!mine.length)body.append(el('div','note','Nenhum backup ainda.'));
+  for(const b of mine){
+    const row=el('div','bkRow');
+    const info=el('div','grow');
+    info.append(el('div','name',fmtDataHora(b.mtime)+(b.safety?' · segurança':'')),
+      el('div','small',fmtSize(b.size)));
+    const btns=el('div','gameBtns');
+    const rst=el('button','primary','Restaurar');
+    rst.disabled=!!s.running;
+    rst.onclick=()=>run(async()=>{
+      log('Restaurar save: '+gname+' · '+b.file+' · perfil #'+b.uid+'. Para restaurar seu Save, abra o jogo ao menos uma vez. Backup de segurança antes; jogo fechado.');
+      if(!await ask('Restaurar '+shortName(gname)+'?',{title:'Restaurar backup de save',confirm:'Restaurar'}))return;
+      closeListPopup();
+      await call('/saves/restore',{u:b.uid,f:b.file});
+      log('Restauração de save iniciada: '+b.file);
+      loadSaves();
+    });
+    const del=el('button','danger','Apagar');
+    del.disabled=!!s.running;
+    del.onclick=()=>run(async()=>{
+      log('Apagar backup de save: '+gname+' · '+b.file+(b.safety?' · SEGURANÇA':'')+' · console e Google Drive. Sem volta.');
+      if(!await ask('Apagar backup'+(b.safety?' de segurança':'')+' de '+shortName(gname)+'?',{title:'Apagar backup de save',confirm:'Apagar',danger:true}))return;
+      await call('/saves/delete',{u:b.uid,f:b.file});
+      log('Apagando backup de save: '+b.file);
+      closeListPopup();
+      loadSaves();
+    });
+    btns.append(rst,del);
+    row.append(info,btns);body.append(row)}
+}
+// Poll leve de status: atualiza so a linha (fase + tempo decorrido).
+// Erro de rede NAO mata o poll: tenta de novo em 2 s. A lista cheia
+// so recarrega quando a operacao termina.
+async function pollSaves(){
+  let s;
+  try{s=await(await call('/saves/status',{})).json()}
+  catch(e){savesTimer=setTimeout(pollSaves,2000);return}
+  savesStatus(s.line||'',s.running);
+  if(s.running)savesTimer=setTimeout(pollSaves,2000);
+  else{savesLiveUntil=Date.now()+10000;logBox();setTimeout(logBox,10050);
+    log(s.line||'Saves: operação terminada.');loadSaves()}
+}
+$('savesRefresh').onclick=()=>loadSaves();
+
+$('restoreAllBtn').onclick=()=>run(async()=>{
+  await refreshTrophyBackups();
+  await restoreAll(trophyBackupsAll)});
+function showView(v){
+  currentView=v;
+  for(const n of['Jogos','Saves','Nuvem'])
+    $('view'+n).classList.toggle('on',n===v);
+  $('navTrofeus').classList.toggle('on',v==='Jogos');
+  $('navSaves').classList.toggle('on',v==='Saves');
+  $('navNuvem').classList.toggle('on',v==='Nuvem');
+  if(v==='Saves')loadSaves();
+}
+// ---- Menus refeitos (v1.3.4) + cursor nativo (v1.3.5) ----
+// Menu lateral e Criar/Restaurar sao o MESMO tipo de menu: lista
+// <nav class=nav> de links <a href="#...">, sem segmented, sem
+// tablist, sem onclick. Clicar num link muda o hash e o hashchange
+// aplica a vista: esse e o unico caminho, para o toque, para o
+// controle e para o teclado.
+// L1/R1 no navegador do PS5 sao voltar/avancar: com links de hash,
+// voltar/avancar mudam o hash e o navegador troca de aba sozinho,
+// sem armadilha de historico, sem recentralizar, sem suprimir eco.
+// Na abertura semeamos o historico com o ciclo das abas repetido e
+// estacionamos no meio, para voltar (L1) e avancar (R1) terem para
+// onde ir nos dois sentidos (21 voltas / 23 avancos por sessao).
+const HASH_VIEW={'#trofeus':'Jogos','#trofeus-criar':'Jogos',
+  '#trofeus-restaurar':'Jogos','#saves':'Saves',
+  '#saves-criar':'Saves','#saves-restaurar':'Saves','#nuvem':'Nuvem'};
+const HASH_NAME={'#trofeus':'Troféus','#trofeus-criar':'Troféus',
+  '#trofeus-restaurar':'Troféus','#saves':'Saves',
+  '#saves-criar':'Saves','#saves-restaurar':'Saves','#nuvem':'Nuvem'};
+function applyHash(){
+  const h=HASH_VIEW[location.hash]?location.hash:'#trofeus';
+  showView(HASH_VIEW[h])}
+window.addEventListener('hashchange',applyHash);
+// v1.4.7: ciclo Trofeus->Saves->Nuvem sempre realinhado.
+// Semear so na abertura nao basta: clicar no menu lateral empurra
+// uma entrada nova e corta o avancar, entao o proximo L1 voltava
+// para a aba anterior ao clique (pulando a vizinha) e o R1 nao
+// tinha para onde ir -- era a sensacao estranha do L1/R1.
+// Agora abertura, clique manual e tecla/controle semeiam o ciclo
+// rotacionado a partir da aba destino e estacionam no meio
+// (indice 21 = destino; 20 = vizinha de tras, 22 = da frente),
+// entao L1/R1 sempre vao para a vizinha, com volta nos dois
+// sentidos. A vista e aplicada direto, sem ler o hash transitorio
+// do fim da semeadura.
+const TAB_CYCLE=['#trofeus','#saves','#nuvem'];
+function baseHash(h){return TAB_CYCLE.includes(h)?h:
+  h&&h.startsWith('#saves')?'#saves':h==='#nuvem'?'#nuvem':'#trofeus'}
+function seedHistory(center){
+  const start=TAB_CYCLE.indexOf(center);
+  const cycle=[0,1,2].map(i=>TAB_CYCLE[(start+i)%3]);
+  history.replaceState(null,'',cycle[0]);
+  for(let i=1;i<=44;i++)history.pushState(null,'',cycle[i%3]);
+  history.go(-23); // estaciona no indice 21 = aba destino
+}
+function goTab(hash){
+  const center=baseHash(hash);
+  try{seedHistory(center)}catch(e){}
+  showView(HASH_VIEW[center])}
+try{goTab(location.hash)}catch(e){log('Menu inicial: '+e.message)}
+// Ativar um item do menu pelo controle/teclado = mudar o hash
+// direto, sem focus(), sem click() sintetico e sem tocar no
+// cursor: o hashchange troca a vista (v1.3.5, desfazendo o
+// roubo de foco que quebrava o cursor nativo do PS5).
+function activateLink(id,via){
+  const link=$(id);if(!link)return false;
+  goTab(link.getAttribute('href'));
+  return true}
+// Clique manual no menu lateral: realinha o historico na aba
+// clicada, para o proximo L1/R1 ir para a vizinha dela.
+for(const id of['navTrofeus','navSaves','navNuvem']){
+  const link=$(id);
+  if(link)link.addEventListener('click',e=>{
+    e.preventDefault();goTab(link.getAttribute('href'))})}
+const SIDE_LINKS=['navTrofeus','navSaves','navNuvem'];
+function sideStep(dir,via){
+  const cur=currentView==='Saves'?'navSaves':
+    currentView==='Nuvem'?'navNuvem':'navTrofeus';
+  const i=SIDE_LINKS.indexOf(cur);
+  return activateLink(SIDE_LINKS[(i+dir+SIDE_LINKS.length)%SIDE_LINKS.length],via)}
+$('trophyRefresh').onclick=()=>run(async()=>{if(expanded)expanded.trpDone=false;await load()});
+
+// ---- Controle e teclado ----
+// O navegador do PS5 pode nao expor o DualSense pela Gamepad API:
+// ele pode virar mouse/teclas (setas, Enter, PageUp/PageDown) e os
+// gatilhos podem ser botoes ou eixos. Por isso ha varias rotas:
+// gamepad (qualquer indice mapeado) e teclado amplo. SEM navegacao
+// por foco: dpad/setas sao do navegador do PS5 (cursor nativo),
+// a pagina nao intercepta nem chama focus() fora dos dialogos.
+const NAV_TABS=['Trofeus','Saves','Nuvem'];
+function navCycle(cur,dir,list){
+  const i=list.indexOf(cur);
+  return list[((i<0?0:i)+dir%list.length+list.length)%list.length]}
+function padPressed(btn){return !!btn&&(btn.pressed||btn.value>0.5)}
+function padEdge(prev,cur,now,lastAt){return cur&&!prev&&(now-lastAt>=250)}
+function currentTab(){return currentView==='Saves'?'Saves':
+  currentView==='Nuvem'?'Nuvem':'Trofeus'}
+const padPrev={},padLast={};
+function padAction(action,now,key){
+  if(navBlocked())return;
+  if(now-(padLast[key]||0)<250)return;
+  padLast[key]=now;
+  if(action==='tabPrev')sideStep(-1,'controle L1');
+  else if(action==='tabNext')sideStep(1,'controle R1')}
+function pollGamepad(){
+  try{
+    const pads=navigator.getGamepads?navigator.getGamepads():[];
+    const now=Date.now();
+    for(const pad of pads){
+      if(!pad||!pad.connected)continue;
+      const std=!pad.mapping||pad.mapping==='standard';
+      const map=std?{4:'tabPrev',5:'tabNext'}
+        :{4:'tabPrev',5:'tabNext',8:'tabPrev',9:'tabNext'};
+      (pad.buttons||[]).forEach((btn,i)=>{
+        const cur=padPressed(btn),key=pad.index+':b'+i;
+        if(cur&&!padPrev[key]){
+          if(map[i])padAction(map[i],now,map[i])}
+        padPrev[key]=cur});
+    }
+  }catch(e){}
+  setTimeout(pollGamepad,50);
+}
+pollGamepad();
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  const typing=t&&(/INPUT|SELECT|TEXTAREA/.test(t.tagName)||t.isContentEditable);
+  if(e.key==='Escape')return; // tratado no dialogo
+  if(askOpen())return;
+  if(typing)return;
+  const k=e.key;
+  if(k==='['||k==='MediaTrackPrevious'||k==='BrowserBack'||k==='q'||k==='Q')
+    {e.preventDefault();sideStep(-1,'tecla L1')}
+  else if(k===']'||k==='MediaTrackNext'||k==='BrowserForward'||k==='e'||k==='E')
+    {e.preventDefault();sideStep(1,'tecla R1')}
+});
+
+$('file').onchange=()=>{const f=$('file').files[0];if(f&&expanded)run(()=>importZip(expanded,f))};
+$('query').oninput=draw;$('profile').onchange=draw;$('sort').onchange=draw;
+setInterval(async()=>{if(busy||document.hidden)return;const was=running.join();
+  try{await updateRunning()}catch(e){return}if(running.join()!==was&&!busy)draw()},5000);
+
+$('cloudTest').onclick=async()=>{const b=$('cloudTest'),r=$('cloudResult');
+  b.disabled=true;r.style.display='block';r.textContent='Testando…';
+  try{const resp=await post('/cloudtest','');r.textContent=await resp.text()}
+  catch(e){r.textContent='Erro ao chamar o teste: '+e.message}
+  b.disabled=false};
+let cloudQrShown='';
+function cloudDrawQr(url){
+  const qr=qrcode(0,'M');qr.addData(url);qr.make();
+  const n=qr.getModuleCount(),cell=Math.max(4,Math.floor(220/n)),size=n*cell;
+  const cv=document.createElement('canvas');cv.width=size;cv.height=size;
+  const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#000';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect(x*cell,y*cell,cell,cell);
+  $('cloudQr').replaceChildren(cv);
+}
+function cloudRender(s){syncClock(s);
+  $('cloudStatus').textContent=s.auto||'';
+  $('sideAuto').textContent=s.auto||'';
+  const runningAuto=/rodando|aguardando/.test(s.auto||'');
+  $('autoPill').textContent=runningAuto?'backup automático rodando':'backup automático ativo';
+  $('autoPill').classList.toggle('warn',runningAuto);
+  if(s.sync){$('syncStatus').textContent=s.sync.line||'';$('sideCloud').textContent=s.sync.line||'';
+    $('cloudSync').disabled=!!s.sync.running;
+    $('cloudSync').textContent=s.sync.running?'Sincronizando…':'Sincronizar agora'}
+  const acc=(el,btn,out,name,a)=>{
+    if(a.connected){el.textContent='Conectado'+(a.account?' · '+a.account:'');btn.style.display='none';out.style.display=''}
+    else if(!a.ready){el.textContent='Aguardando registro';btn.disabled=true;out.style.display='none'}
+    else{el.textContent='Não conectado';btn.style.display='';btn.disabled=false;out.style.display='none'}};
+  acc($('googleStatus'),$('googleConnect'),$('googleLogout'),'Google Drive',s.google);
+  const L=s.login,box=$('cloudLogin');
+  if(L.state==='waiting'||L.state==='starting'){
+    box.style.display='flex';
+    $('cloudCode').textContent=L.user_code||'...';
+    $('cloudUrl').textContent=L.verification_url||'';
+    $('cloudMsg').textContent=L.message||'';
+    const key=L.provider+'|'+L.user_code+'|'+L.verification_url;
+    if(L.verification_url&&key!==cloudQrShown){cloudQrShown=key;try{cloudDrawQr(L.verification_url)}catch(e){}}
+  }else{
+    cloudQrShown='';
+    if(L.state==='done'||L.state==='error'){
+      box.style.display='flex';$('cloudQr').replaceChildren();
+      $('cloudCode').textContent=L.state==='done'?'✓':'!';
+      $('cloudUrl').textContent='';$('cloudMsg').textContent=L.message||'';
+    }else box.style.display='none';
+  }
+  if(document.activeElement!==$('cfgGoogleId'))$('cfgGoogleId').value=s.override.google_client_id||'';
+  $('cfgGoogleSecret').placeholder=s.override.google_client_secret_set?'Segredo do cliente Google (salvo)':'Segredo do cliente Google';
+}
+async function cloudPoll(){
+  try{const r=await post('/cloudstatus','');cloudRender(await r.json())}catch(e){}
+  setTimeout(cloudPoll,3000);
+}
+async function cloudAction(url,body){
+  try{const r=await post(url,body||'');cloudRender(await r.json())}catch(e){}
+}
+$('cloudSync').onclick=()=>cloudAction('/cloudsync');
+$('googleConnect').onclick=()=>cloudAction('/cloudlogin/start?provider=google');
+$('googleLogout').onclick=async()=>{if(await ask('Desconectar o Google?',{title:'Desconectar o Google',confirm:'Desconectar',danger:true}))cloudAction('/cloudlogout?provider=google')};
+$('cfgSave').onclick=()=>cloudAction('/cloudconfig',new URLSearchParams({
+  google_client_id:$('cfgGoogleId').value.trim(),
+  google_client_secret:$('cfgGoogleSecret').value.trim()}));
+cloudPoll();
+(async()=>{
+  for(let i=0;i<10&&!clockReady;i++){
+    try{if(syncClock(await(await call('/time',{})).json()))break}catch(e){}
+    await sleep(1500)}
+  if(!clockReady){clockReady=true;flushLog()}})();
+(async()=>{while(busy)await sleep(300);run(load)})();
+</script></body></html>
