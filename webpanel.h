@@ -923,7 +923,7 @@ static void web_serve_one(int cs) {
         // navegador do PS5 reporta UTC e erraria os horarios do log).
         char result[128];
         int n = snprintf(result, sizeof(result),
-            "{\"epoch\":%ld,\"tz_offset\":%ld,\"version\":\"v1.4.7\"}",
+            "{\"epoch\":%ld,\"tz_offset\":%ld,\"version\":\"v1.4.8\"}",
             (long)time(NULL), cloud_tz_offset());
         tm_reply(cs, 200, 0, result, (size_t)n,
                  "application/json; charset=utf-8");

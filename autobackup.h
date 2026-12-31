@@ -1,15 +1,32 @@
 // Autosync PS5 v0.2 — automatic backup on activation.
 // Every time the payload starts, a background thread backs up every
 // trophy set of every profile, but only creates a new dated backup
-// (yyyyMMdd-HHmmss, the existing convention) when the set's state files
-// actually changed since the last automatic backup. "original" and
-// "auto" are never touched. Included from webpanel.h after tm_save;
-// depends only on tm_files/tm_flat/tm_bakdir/tm_save/tm_db_busy,
-// trophy_npwr_ok and file_exists, so the logic can be host-tested.
+// (yyyyMMdd-HHmmss, the existing convention) when the set actually
+// changed since the last automatic backup. "original" and "auto" are
+// never touched. Included from webpanel.h after tm_save; depends only
+// on tm_files/tm_flat/tm_bakdir/tm_save/tm_db_busy, trophy_npwr_ok
+// and file_exists, so the logic can be host-tested.
+//
+// v1.4.8 (Fernando: conquista nova nao criava backup): duas causas
+// possiveis, as duas corrigidas. (1) O hash cobria so os arquivos de
+// estado e ignorava o tracker.db inteiro — mas e nele que a contagem
+// de desbloqueados/progresso do jogo muda na conquista, e os arquivos
+// de estado podem nao ter mudado ainda (ou nem mudar) nesse momento.
+// Agora a linha do jogo no tracker (contagens + progresso, nao o
+// banco inteiro) entra no hash. (2) A verificacao so rodava na
+// ativacao: com o ELF no autoloader, ele carrega uma vez no boot e a
+// conquista durante o jogo nunca era vista ate reiniciar/reativar.
+// Agora a rodada se repete a cada 5 minutos enquanto o payload esta
+// residente, entao a conquista vira backup datado + upload sozinha,
+// e a rodada seguinte nao duplica (hash gravado confere).
 
 #ifndef TM_HOME
 #define TM_HOME "/user/home"
 #endif
+#ifndef TM_DB
+#define TM_DB "trophy_ui/trophy_tracker.db"
+#endif
+#define CLOUD_AUTO_PERIOD_SECS 300
 #define CLOUD_AUTO_DIR   TM_ROOT "/cloud"
 #define CLOUD_AUTO_STATE CLOUD_AUTO_DIR "/auto_state.txt"
 #define CLOUD_AUTO_LOG   TM_ROOT "/logs/autobackup.log"
@@ -52,9 +69,10 @@ static void cloud_auto_log(const char *fmt, ...) {
 }
 
 // FNV-1a 64 over the set's state files (name, size, contents; a missing
-// file contributes a marker). tracker.db is deliberately excluded: it is
-// the whole profile database, so including it would mark every set as
-// changed whenever any other game changed. Returns files present.
+// file contributes a marker). The whole tracker.db stays excluded (it
+// is the whole profile database: any other game would mark every set
+// changed), but this set's own tracker row is mixed in separately
+// below. Returns files present.
 static int cloud_auto_hash(const char *uid, const char *npwr, int ps4,
                            const char *backup_name, uint64_t *out) {
     char f[4][128], path[PATH_MAX], flat[128], bakdir[PATH_MAX] = "";
@@ -78,6 +96,65 @@ static int cloud_auto_hash(const char *uid, const char *npwr, int ps4,
         for (int k = 0; k < 8; k++) { h ^= (uint8_t)(size >> (8 * k)); h *= 1099511628211ULL; }
     }
     *out = h;
+    return present;
+}
+
+static uint64_t cloud_auto_mix(uint64_t h, uint64_t v) {
+    for (int k = 0; k < 8; k++) {
+        h ^= (uint8_t)(v >> (8 * k));
+        h *= 1099511628211ULL;
+    }
+    return h;
+}
+
+// This set's row in a tracker database (live profile db when db_path
+// is NULL, a backup's tracker.db otherwise): unlocked counts per grade
+// + progress. That is exactly what an unlock changes first; the state
+// files may lag behind it. Returns 1 and a signature when the row was
+// read, 0 when there is no database/row (signature then 0).
+static int cloud_auto_tracker_sig(const char *uid, const char *npwr,
+                                  int ps4, const char *db_path,
+                                  uint64_t *out) {
+    char path[PATH_MAX], key[48];
+    *out = 0;
+    if (db_path) snprintf(path, sizeof(path), "%s", db_path);
+    else snprintf(path, sizeof(path), TM_HOME "/%s/" TM_DB, uid);
+    if (!file_exists(path)) return 0;
+    snprintf(key, sizeof(key), "%s:%s", ps4 ? "10" : "20", npwr);
+    sqlite3 *db = NULL; sqlite3_stmt *q = NULL;
+    int found = 0;
+    if (sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, NULL) == SQLITE_OK &&
+        sqlite3_prepare_v2(db,
+            "SELECT IFNULL(unlocked_platinum_num,0),"
+            "IFNULL(unlocked_gold_num,0),IFNULL(unlocked_silver_num,0),"
+            "IFNULL(unlocked_bronze_num,0),IFNULL(progress,0) "
+            "FROM title_records WHERE titleid=?", -1, &q, NULL) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, key, -1, SQLITE_TRANSIENT);
+        if (sqlite3_step(q) == SQLITE_ROW) {
+            uint64_t h = 1469598103934665603ULL;
+            for (int i = 0; i < 5; i++)
+                h = cloud_auto_mix(h, (uint64_t)(uint32_t)
+                                      sqlite3_column_int(q, i));
+            *out = h;
+            found = 1;
+        }
+    }
+    sqlite3_finalize(q);
+    if (db) sqlite3_close(db);
+    return found;
+}
+
+// Full change signature of the live set: state files + tracker row.
+// *state_out gets the files-only hash (what an existing backup folder
+// can be compared by). Returns files present.
+static int cloud_auto_full_hash(const char *uid, const char *npwr, int ps4,
+                                uint64_t *state_out, uint64_t *full_out) {
+    uint64_t state = 0, sig = 0;
+    int present = cloud_auto_hash(uid, npwr, ps4, NULL, &state);
+    int have_row = cloud_auto_tracker_sig(uid, npwr, ps4, NULL, &sig);
+    uint64_t full = cloud_auto_mix(state, have_row ? sig : 0xA5A5A5A5ULL);
+    if (state_out) *state_out = state;
+    if (full_out) *full_out = full;
     return present;
 }
 
@@ -114,6 +191,7 @@ static void cloud_auto_record(const char *uid, const char *npwr, int ps4,
 }
 
 static void cloud_auto_load_state(void) {
+    g_cloud_auto_count = 0;   // periodic passes reload; never duplicate
     FILE *f = fopen(CLOUD_AUTO_STATE, "r");
     if (!f) return;
     char line[160], uid[16], npwr[24], name[32];
@@ -143,11 +221,15 @@ static void cloud_auto_save_state(void) {
 }
 
 // If an existing backup (dated, "auto" or "original") already holds
-// exactly this state, its name is returned so no duplicate is created —
-// this is what keeps the first activation from re-backing-up everything
-// that was already backed up by hand.
+// exactly this state — same state files AND same tracker row for this
+// set — its name is returned so no duplicate is created. This keeps
+// the first activation from re-backing-up everything already backed
+// up by hand, without hiding an unlock that only moved the tracker
+// counts (state files equal, tracker row different: NOT existing).
 static int cloud_auto_existing(const char *uid, const char *npwr, int ps4,
-                               uint64_t hash, char *name_out, size_t name_sz) {
+                               uint64_t state_hash, uint64_t live_sig,
+                               int live_have_row,
+                               char *name_out, size_t name_sz) {
     char dir[PATH_MAX], path[PATH_MAX];
     tm_bakdir(dir, sizeof(dir), npwr, uid, NULL);
     DIR *d = opendir(dir);
@@ -162,7 +244,14 @@ static int cloud_auto_existing(const char *uid, const char *npwr, int ps4,
         struct stat st;
         if (stat(path, &st) != 0 || !S_ISDIR(st.st_mode)) continue;
         uint64_t bh;
-        if (cloud_auto_hash(uid, npwr, ps4, name, &bh) > 0 && bh == hash) {
+        if (cloud_auto_hash(uid, npwr, ps4, name, &bh) == 0 ||
+            bh != state_hash)
+            continue;
+        char dbp[PATH_MAX];
+        snprintf(dbp, sizeof(dbp), "%s/tracker.db", path);
+        uint64_t bsig = 0;
+        int b_have = cloud_auto_tracker_sig(uid, npwr, ps4, dbp, &bsig);
+        if (b_have == live_have_row && (!b_have || bsig == live_sig)) {
             snprintf(name_out, name_sz, "%s", name);
             found = 1;
         }
@@ -238,8 +327,19 @@ static int cloud_auto_run(int *checked, int *unchanged, int *skipped) {
     for (int i = 0; i < total; i++) {
         const char *uid = sets[i].uid, *npwr = sets[i].npwr;
         int ps4 = sets[i].ps4;
-        uint64_t hash;
-        if (cloud_auto_hash(uid, npwr, ps4, NULL, &hash) == 0) continue;   // no data yet
+        // Tracker busy (unlock being written right now): wait briefly,
+        // then skip WITHOUT recording anything — the next periodic
+        // pass retries, so a busy moment can never swallow an unlock.
+        for (int t = 0; t < 10 && tm_db_busy(uid); t++) usleep(500000);
+        if (tm_db_busy(uid)) {
+            (*checked)++; (*skipped)++;
+            cloud_auto_log("skip %s %s ps4=%d: tracker db busy", uid, npwr, ps4);
+            continue;
+        }
+        uint64_t state_hash, hash, sig = 0;
+        if (cloud_auto_full_hash(uid, npwr, ps4, &state_hash, &hash) == 0)
+            continue;   // no data yet
+        int have_row = cloud_auto_tracker_sig(uid, npwr, ps4, NULL, &sig);
         (*checked)++;
         cloud_auto_entry_t *e = cloud_auto_find(uid, npwr, ps4);
         if (e && e->hash == hash) {
@@ -249,17 +349,24 @@ static int cloud_auto_run(int *checked, int *unchanged, int *skipped) {
             // recorded backup was deleted: fall through and recreate it
         }
         char existing[32];
-        if (cloud_auto_existing(uid, npwr, ps4, hash, existing, sizeof(existing))) {
+        if (cloud_auto_existing(uid, npwr, ps4, state_hash, sig, have_row,
+                                existing, sizeof(existing))) {
             cloud_auto_record(uid, npwr, ps4, hash, existing);
+            cloud_auto_save_state();
             (*unchanged)++;
             continue;
         }
-        // tm_save copies tracker.db too; wait briefly for the console
-        // database instead of failing the set outright.
-        for (int t = 0; t < 10 && tm_db_busy(uid); t++) usleep(500000);
-        if (tm_db_busy(uid)) {
+        // Changed. Confirm it is stable before copying: an unlock
+        // still being written must not produce a torn backup, and a
+        // still-moving set is simply retried next pass (nothing is
+        // recorded, so the change is not lost).
+        sleep(2);
+        uint64_t state2, hash2;
+        cloud_auto_full_hash(uid, npwr, ps4, &state2, &hash2);
+        if (hash2 != hash || tm_db_busy(uid)) {
             (*skipped)++;
-            cloud_auto_log("skip %s %s ps4=%d: tracker db busy", uid, npwr, ps4);
+            cloud_auto_log("skip %s %s ps4=%d: state still moving",
+                           uid, npwr, ps4);
             continue;
         }
         // Dated name, existing convention; step the second if taken
@@ -277,11 +384,16 @@ static int cloud_auto_run(int *checked, int *unchanged, int *skipped) {
         }
         int r = name[0] ? tm_save(npwr, uid, ps4, name) : -1;
         if (r > 0) {
-            // Re-hash after saving: the state may have moved while
-            // copying, and the manifest must describe what was saved.
-            uint64_t saved;
-            if (cloud_auto_hash(uid, npwr, ps4, name, &saved) > 0) hash = saved;
+            // Record the live full signature after saving (state files
+            // + tracker row): the next pass/activation then sees the
+            // same signature and creates no duplicate. Saved to disk
+            // immediately, like the saves auto-backup.
+            uint64_t live_state, live_full;
+            if (cloud_auto_full_hash(uid, npwr, ps4,
+                                     &live_state, &live_full) > 0)
+                hash = live_full;
             cloud_auto_record(uid, npwr, ps4, hash, name);
+            cloud_auto_save_state();
             created++;
             cloud_auto_log("backup %s %s ps4=%d -> %s (%d files)", uid, npwr, ps4, name, r);
         } else {
@@ -297,6 +409,11 @@ static int cloud_auto_run(int *checked, int *unchanged, int *skipped) {
 static void *cloud_auto_thread(void *arg) {
     (void)arg;
     sleep(2);   // panel and startup notification first
+    // v1.4.8: first pass on activation, then every 5 minutes while
+    // resident — an unlock during play becomes a dated backup +
+    // upload by itself, no reboot/reactivation needed. g_busy only
+    // covers each pass, never the sleep between passes.
+    for (;;) {
     __sync_fetch_and_add(&g_busy, 1);
     g_cloud_auto_running = 1;
     cloud_auto_set_status("Verificando trof\xc3\xa9us\xe2\x80\xa6");
@@ -333,6 +450,8 @@ static void *cloud_auto_thread(void *arg) {
     g_cloud_auto_done = 1;
     cloud_sync_kick();   // stage 4: send new backups to the cloud
     __sync_fetch_and_sub(&g_busy, 1);
+    for (int s = 0; s < CLOUD_AUTO_PERIOD_SECS; s += 5) sleep(5);
+    }
     return NULL;
 }
 

@@ -1,5 +1,9 @@
 # Histórico de versões — Autosync PS5
 
+## v1.4.8
+- **Correção: conquista nova não criava backup automático de troféus** — duas causas corrigidas: (1) a detecção de mudança agora inclui a linha do jogo no `tracker.db` (contagens de desbloqueados + progresso, não o banco inteiro), que é onde a conquista aparece primeiro, mesmo se os arquivos de estado ainda não mudaram; backup existente só conta como igual se arquivos **e** linha do tracker forem iguais, então desbloqueio só no tracker cria backup datado novo e sobe para o Drive, sem duplicar na rodada seguinte e sem recriar tudo na migração do hash antigo; (2) a verificação de troféus agora se repete a cada 5 minutos com o payload residente (antes só na ativação: com o ELF no autoloader, conquista durante o jogo só era vista ao reiniciar/reativar). Tracker ocupado ou estado ainda mudando pula sem gravar nada e tenta de novo na rodada seguinte
+- Notificação de ativação agora mostra a versão atual (estava fixa em v1.4.2-test no código)
+
 ## v1.4.7
 - **Restauração de save simplificada**: removidos a tentativa de criar slot do zero, o registro no `savedata.db` e a gravação/conferência do PS5PARAM — código morto desde que abrir o jogo uma vez virou requisito. Restaurar usa só o slot existente, mantendo a conferência de hash do backup, o backup de segurança antes de restaurar e o aviso "Para restaurar seu Save, abra o jogo ao menos uma vez." quando não há save no console
 

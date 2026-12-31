@@ -1,4 +1,4 @@
-// Autosync PS5 v1.4.7 — backup PORTATIL de saves de jogos.
+// Autosync PS5 v1.4.8 — backup PORTATIL de saves de jogos.
 //
 // Separacao (regra do Fernando): saves e trofeus nunca se misturam.
 //   - Drive:  PS5-Save-Backups   (trofeus: PS5-Trophy-Backups)

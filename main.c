@@ -8688,7 +8688,7 @@ bound_ok:
     web_ui_start();
     for (int i = 0; i < 300 && !g_webui_port && g_webui_running; i++) usleep(10000);
     snprintf(g_startup_notif.msg, sizeof(g_startup_notif.msg),
-             "Autosync PS5 v1.4.2-test");
+             "%s", CLOUD_BUILD_NAME);
     if (g_webui_port)
         snprintf(g_startup_notif.sub, sizeof(g_startup_notif.sub), "Web panel: %s:%d", ip_str, g_webui_port);
     else

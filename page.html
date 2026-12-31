@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta name=viewport content="width=device-width,initial-scale=1"><title>Autosync PS5 v1.4.7</title><link rel=icon type="image/png" href="/icon.png?v=logo-autosync-ps5-v2"><link rel=apple-touch-icon href="/icon.png?v=logo-autosync-ps5-v2"><style>
+<!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta name=viewport content="width=device-width,initial-scale=1"><title>Autosync PS5 v1.4.8</title><link rel=icon type="image/png" href="/icon.png?v=logo-autosync-ps5-v2"><link rel=apple-touch-icon href="/icon.png?v=logo-autosync-ps5-v2"><style>
 /* temas do Gerenciador Infinitude; padrao Azul infinito */
 :root{color-scheme:dark;--lateral:#132035;--lateral-texto:#b8cbe8;--papel:#20314e;--cartao:#18263f;--borda:#3a5078;--tinta:#eef4ff;--suave:#a9bcd8;--coral:#ff7a59;--verde:#1e9e7a;--verde2:#178463;--ruim:#ff8a7a;--neutro:#2c456b;--neutro2:#35527f;--campo:#101c30;--log:#0d1728;--log-texto:#ffe9d2;--pillok-bg:#1f4d3a;--pillok-texto:#a7e8c8;--pillwarn-bg:#574325;--pillwarn-texto:#ffd9a0;--desativado:#8298b5}
 html[data-tema=ameixa_noturna]{--lateral:#201627;--lateral-texto:#c9b8dd;--papel:#30243e;--cartao:#261b31;--borda:#4a3a5e;--tinta:#f6eff9;--suave:#b9a9c9;--coral:#ff7a59;--verde:#1e9e7a;--verde2:#178463;--ruim:#ff8a7a;--neutro:#433058;--neutro2:#4e3866;--campo:#1d1427;--log:#17101f;--log-texto:#ffe9d2;--pillok-bg:#1f4d3a;--pillok-texto:#a7e8c8;--pillwarn-bg:#5a4325;--pillwarn-texto:#ffd9a0;--desativado:#8d7d9e}
@@ -188,7 +188,7 @@ details .toolbar{margin-top:10px}details input{flex:1;min-width:190px}
 <div id=sideCloud></div>
 <button id=gear>Configurações</button>
 </div>
-<div id=foot><div class=small style="margin-bottom:4px">Controle: L1/R1 abas</div><span id=credito>Autosync PS5 v1.4.7<br>criado por Bilie<br><span class=base>baseado no Trophy Manager de TMGHD272</span></span></div>
+<div id=foot><div class=small style="margin-bottom:4px">Controle: L1/R1 abas</div><span id=credito>Autosync PS5 v1.4.8<br>criado por Bilie<br><span class=base>baseado no Trophy Manager de TMGHD272</span></span></div>
 </aside>
 
 <div id=main>
@@ -271,7 +271,7 @@ details .toolbar{margin-top:10px}details input{flex:1;min-width:190px}
 <h3 class=dialogTitle id=settingsTitle>Configurações</h3>
 <label>Tema <select id=tema><option value=azul_infinito>Azul infinito</option><option value=ameixa_noturna>Ameixa noturna</option><option value=grafite_quente>Grafite quente</option></select></label>
 <label>Mostrar registro <input id=showLog type=checkbox></label>
-<p class=dialogText>Autosync PS5 v1.4.7 · criado por Bilie<br>Baseado no Trophy Manager de TMGHD272.</p>
+<p class=dialogText>Autosync PS5 v1.4.8 · criado por Bilie<br>Baseado no Trophy Manager de TMGHD272.</p>
 <div class=dialogBtns><button id=saveSet class=primary>Salvar</button><button id=stopPayload class=danger>Parar o payload</button><button id=cancelSet>Cancelar</button></div>
 </div></div>
 <script>/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license, http://www.d-project.com/ */
@@ -294,7 +294,7 @@ const plural=(n,um,muitos)=>n===1?um:muitos;
 // relogio/fuso do console, sincronizados via /time e nos status.
 let tzOffset=null,epochBase=0,clientBase=0,clockReady=false,pendingLog=[];
 const finiteNum=n=>typeof n==='number'&&isFinite(n);
-const PANEL_VERSION='v1.4.7';
+const PANEL_VERSION='v1.4.8';
 function syncClock(s){
   if(s&&s.version&&s.version!==PANEL_VERSION){
     try{if(sessionStorage.getItem('autosyncReload')!==s.version){

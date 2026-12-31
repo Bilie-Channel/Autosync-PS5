@@ -1,7 +1,7 @@
-# Como publicar o Autosync PS5 v1.4.7 no GitHub
+# Como publicar o Autosync PS5 v1.4.8 no GitHub
 
 Passo a passo para atualizar o repositório existente
-(`Bilie-Channel/Autosync-Trophies`) e publicar a release v1.4.7.
+(`Bilie-Channel/Autosync-Trophies`) e publicar a release v1.4.8.
 
 ## 1. Renomear o repositório
 
@@ -18,10 +18,10 @@ Passo a passo para atualizar o repositório existente
 1. Extraia o `autosync-ps5-repositorio.zip` numa pasta.
 2. No repositório, **Add file → Upload files**.
 3. Arraste **o conteúdo** da pasta extraída (não a pasta em si) — README,
-   CHANGELOG, LICENSE, RELEASE-v1.4.7.md, PUBLICAR-NO-GITHUB.md,
+   CHANGELOG, LICENSE, RELEASE-v1.4.8.md, PUBLICAR-NO-GITHUB.md,
    .gitignore e as pastas `payload`, `docs`, `windows` e `assets`.
    **Não** vai nenhum `.elf` nem `.zip` no código: eles vão na Release.
-4. Em "Commit changes", escreva `Autosync PS5 v1.4.7` e confirme.
+4. Em "Commit changes", escreva `Autosync PS5 v1.4.8` e confirme.
    Arquivos com o mesmo nome são substituídos.
 
 > Se o arrastar-e-soltar não levar as pastas, envie em partes ou use o
@@ -36,14 +36,14 @@ Passo a passo para atualizar o repositório existente
 2. Abra `https://bilie-channel.github.io/autosync-ps5/` e confira o logo
    e o nome novos.
 
-## 4. Criar a Release v1.4.7
+## 4. Criar a Release v1.4.8
 
 1. Na página do repositório, **Releases → Draft a new release**.
-2. **Tag**: digite `v1.4.7` e escolha criar a tag nova.
-3. **Título**: `Autosync PS5 v1.4.7`.
-4. **Descrição**: cole o conteúdo inteiro de `RELEASE-v1.4.7.md`.
+2. **Tag**: digite `v1.4.8` e escolha criar a tag nova.
+3. **Título**: `Autosync PS5 v1.4.8`.
+4. **Descrição**: cole o conteúdo inteiro de `RELEASE-v1.4.8.md`.
 5. **Anexos**: arraste para a área de anexos os dois arquivos:
-   - `autosync_ps5_v1.4.7.elf`
+   - `autosync_ps5_v1.4.8.elf`
    - `Autosync-PS5-windows.zip`
 6. **Publish release**.
 
