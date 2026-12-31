@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Logo do Autosync PS5" width="180">
+  <img src="assets/logo.png" alt="Logo do Autosync PS5" width="180">
 </p>
 
 <h1 align="center">Autosync PS5</h1>
