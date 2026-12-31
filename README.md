@@ -1,19 +1,7 @@
 <p align="center">
-  <img src="banner.png" alt="Autosync PS5" width="100%">
+  <img src="page-top.png" alt="Autosync PS5 — Backup automático dos troféus e dos saves do seu PS5, sincronizado com o Google Drive" width="100%">
 </p>
-<h1>Autosync PS5</h1>
-<p><strong>Backup automático dos troféus e dos saves do seu PS5, sincronizado com o Google Drive.</strong></p>
-<table>
-  <tr>
-    <td>
-      <p>Ao ativar o Autosync PS5 no console, ele faz backup de todos os jogos que mudaram e envia os backups novos para a sua própria conta do Google Drive, sem duplicar e sem apagar nada.</p>
-      <p><strong>Coloque o ELF no autoloader</strong> do seu desbloqueio: assim ele sincroniza sozinho a cada desbloqueio, sem abrir nada. O painel só é necessário na primeira conexão pelo QR code e quando você quiser restaurar um backup.</p>
-      <p>A conexão com a conta é feita uma única vez, escaneando um QR code com o celular e aprovando o acesso. No Google Drive, o aplicativo acessa apenas os arquivos que ele mesmo cria.</p>
-    </td>
-  </tr>
-</table>
-<p><a href="https://bilie-channel.github.io/Autosync-PS5/privacidade.html">Política de Privacidade</a></p>
-<p>Autosync PS5 v1.4.9 — criado por Bilie, baseado no Trophy Manager de TMGHD272.</p>
+
 
 Troféus e saves ficam sempre separados: pastas, abas e contagens próprias.
 É um programa só de backup e restauração: não desbloqueia, não zera e
