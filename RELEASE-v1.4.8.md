@@ -56,7 +56,6 @@ separados: pastas, abas e contagens próprias.
 - Só backup e restauração: nenhuma função de editar troféus.
 - Funciona com DNS de jailbreak que bloqueia `*.googleapis.com`
   (DNS-over-HTTPS).
-- Sincronizador do Windows opcional (GUI própria) para cópia no PC/OneDrive.
 
 ## Como usar
 

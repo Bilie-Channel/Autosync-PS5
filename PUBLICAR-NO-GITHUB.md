@@ -19,10 +19,13 @@ Passo a passo para atualizar o repositório existente
 2. No repositório, **Add file → Upload files**.
 3. Arraste **o conteúdo** da pasta extraída (não a pasta em si) — README,
    CHANGELOG, LICENSE, RELEASE-v1.4.8.md, PUBLICAR-NO-GITHUB.md,
-   .gitignore e as pastas `payload`, `docs`, `windows` e `assets`.
+   .gitignore e as pastas `payload`, `docs` e `assets`.
    **Não** vai nenhum `.elf` nem `.zip` no código: eles vão na Release.
 4. Em "Commit changes", escreva `Autosync PS5 v1.4.8` e confirme.
    Arquivos com o mesmo nome são substituídos.
+5. Se a pasta `windows` ainda existir no repositório no GitHub, apague ela
+   por lá (abrir a pasta → `...` → **Delete directory** → commit): o
+   upload não apaga arquivos antigos sozinho.
 
 > Se o arrastar-e-soltar não levar as pastas, envie em partes ou use o
 > GitHub Desktop: clone o repositório, copie o conteúdo para dentro,
@@ -42,12 +45,11 @@ Passo a passo para atualizar o repositório existente
 2. **Tag**: digite `v1.4.8` e escolha criar a tag nova.
 3. **Título**: `Autosync PS5 v1.4.8`.
 4. **Descrição**: cole o conteúdo inteiro de `RELEASE-v1.4.8.md`.
-5. **Anexos**: arraste para a área de anexos os dois arquivos:
-   - `autosync_ps5_v1.4.8.elf`
-   - `Autosync-PS5-windows.zip`
+5. **Anexo**: arraste para a área de anexos o arquivo
+   `autosync_ps5_v1.4.8.elf`.
 6. **Publish release**.
 
 ## Pronto
 
-Confira a página do repositório (README com logo), a release com os dois
-anexos baixando e o site no ar. Para divulgar, passe o link do repositório.
+Confira a página do repositório (README com logo), a release com o
+anexo baixando e o site no ar. Para divulgar, passe o link do repositório.
