@@ -2,9 +2,6 @@
   <img src="banner.png" alt="Autosync PS5" width="100%">
 </p>
 
-<p align="center">
-  <img src="logo.png" alt="Logo do Autosync PS5" width="160">
-</p>
 
 <h1 align="center">Autosync PS5</h1>
 
