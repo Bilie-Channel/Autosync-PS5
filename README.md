@@ -1,30 +1,3 @@
-
-Muse
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-README.md
 <p align="center">
   <img src="banner.png" alt="Autosync PS5" width="100%">
 </p>
@@ -165,5 +138,3 @@ sincronizados com a PSN não são alterados por backup/restauração.
 
 Faça um primeiro backup completo e confira as pastas no Drive antes de
 confiar a recuperação a ele.
-
-Conversa — Muse
