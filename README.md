@@ -1,11 +1,55 @@
+
+Muse
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+README.md
 <p align="center">
-  <img src="page-top.png" alt="Autosync PS5 — Backup automático dos troféus e dos saves do seu PS5, sincronizado com o Google Drive" width="100%">
+  <img src="banner.png" alt="Autosync PS5" width="100%">
 </p>
 
+Autosync PS5
+Backup automático dos troféus e dos saves do seu PS5, sincronizado com o
+Google Drive.
+
+Ao ativar o Autosync PS5 no console, ele faz backup de todos os jogos que
+mudaram e envia os backups novos para a sua própria conta do Google Drive,
+sem duplicar e sem apagar nada.
+
+Coloque o ELF no autoloader do seu desbloqueio: assim ele sincroniza
+sozinho a cada desbloqueio, sem abrir nada. O painel só é necessário na
+primeira conexão pelo QR code e quando você quiser restaurar um backup.
+
+A conexão com a conta é feita uma única vez, escaneando um QR code com o
+celular e aprovando o acesso. No Google Drive, o aplicativo acessa apenas
+os arquivos que ele mesmo cria.
 
 Troféus e saves ficam sempre separados: pastas, abas e contagens próprias.
+
 É um programa só de backup e restauração: não desbloqueia, não zera e
 não edita troféu nenhum.
+
 Recursos
 Backup automático de troféus — ao ativar o payload e a cada
   5 minutos com ele ativo. Desbloqueou uma conquista jogando, o backup novo
@@ -63,8 +107,10 @@ Para restaurar seu Save, abra o jogo ao menos uma vez.
 Depois de formatar ou trocar de console, abra o jogo uma vez e gere um
 save antes de restaurar. Sem nenhum save do jogo no console, o jogo não
 reconhece o save restaurado — por isso esse passo é obrigatório.
+
 Antes de restaurar, o Autosync PS5 faz um backup de segurança do estado
 atual, para você poder voltar atrás.
+
 Privacidade
 No Google Drive, o aplicativo usa o escopo drive.file: ele só
   enxerga e gerencia os arquivos e as pastas que ele mesmo cria. Não lê,
@@ -81,20 +127,26 @@ Preciso abrir o painel para sincronizar?
 Não. Com o ELF no autoloader, a sincronização acontece sozinha a cada
 desbloqueio. O painel é só para a primeira conexão pelo QR code,
 restaurações e backups manuais.
+
 A linha da nuvem diz "0 enviados". Deu erro?
 Não: significa que nada mudou desde a última sincronização. Só sobe backup
 novo.
+
 Formatei o console. Como restauro tudo?
 Conecte o Google de novo pelo QR code, abra cada jogo uma vez para gerar
 um save e use o Restaurar todos nas abas Troféus e Saves.
+
 Ele edita ou desbloqueia troféus?
 Não. As funções de edição do projeto original foram removidas, inclusive
 por dentro: só backup e restauração.
+
 Os backups são compatíveis com o Trophy Manager original?
 Sim, mesmo formato e mesma pasta no console.
+
 Compilar
 O código-fonte do payload está na pasta payload/. Veja
 payload/README-compilar.md para as instruções de compilação.
+
 Créditos e licença
 Autosync PS5, criado por Bilie, é um fork do
 PS5 Trophy Manager de
@@ -102,11 +154,16 @@ TMGHD272: a leitura de troféus, o backup e a restauração vêm do projeto
 original. Por cima foram adicionados o backup automático, o backup de
 saves, o login por QR e o envio ao Google Drive, o Restaurar todos, a
 remoção das funções de edição, o painel em português e o visual novo.
+
 Distribuído sob a licença GPL-3.0 (arquivo LICENSE), como o projeto
 original.
+
 Aviso
 Use por sua conta e risco. Jailbreak sempre envolve risco, inclusive de
 banimento da PSN, como já avisado no projeto original. Troféus já
 sincronizados com a PSN não são alterados por backup/restauração.
+
 Faça um primeiro backup completo e confira as pastas no Drive antes de
 confiar a recuperação a ele.
+
+Conversa — Muse
