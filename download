@@ -1,0 +1,14 @@
+# Binarios vao na Release, nao no codigo
+*.elf
+*.zip
+
+# Gerados pelo build do payload
+payload/build/
+payload/webpage.h
+payload/ca_bundle.h
+
+# Estado local do sincronizador do Windows
+windows/config.json
+windows/state.json
+windows/logs/
+*.log
