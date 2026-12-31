@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Logo do Autosync PS5" width="180">
+  <img src="banner.png" alt="Autosync PS5" width="100%">
+</p>
+
+<p align="center">
+  <img src="logo.png" alt="Logo do Autosync PS5" width="160">
 </p>
 
 <h1 align="center">Autosync PS5</h1>
@@ -60,7 +64,7 @@ não edita troféu nenhum.
 
 ## Instalação
 
-1. Baixe o `autosync_ps5_v1.4.8.elf` na página de **Releases** deste
+1. Baixe o `autosync_ps5_v1.4.9.elf` na página de **Releases** deste
    repositório.
 2. **Coloque o ELF no autoloader** do seu desbloqueio. Assim ele
    sincroniza sozinho a cada desbloqueio, sem abrir nada.

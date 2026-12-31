@@ -16,26 +16,26 @@
 #include <curl/curl.h>
 #include "ca_bundle.h"   // g_cloud_ca_bundle / g_cloud_ca_bundle_len (pacbrew ca-bundle.crt)
 
-#define CLOUD_BUILD_NAME "Autosync PS5 v1.4.8"
+#define CLOUD_BUILD_NAME "Autosync PS5 v1.4.9"
 
 // Identificacao embutida no ELF para os payload managers (pedido do
 // Fernando: o nome tem que aparecer tambem no payload manager).
 // O itsPLK ps5-payload-manager deriva nome/versao do nome do arquivo
-// (padrao Nome_versao.elf, ja seguido: autosync_ps5_v1.4.8.elf) e
+// (padrao Nome_versao.elf, ja seguido: autosync_ps5_v1.4.9.elf) e
 // verifica versao embutida no formato NOME_VER:X.Y.Z (convencao do
 // PLDMGR_VER dele). Nao ha convencao de nota ELF no ps5-payload-sdk,
 // entao gravamos as strings na secao .comment (sobrevive ao strip) e
 // tambem como strings comuns pesquisaveis no binario.
 __attribute__((section(".comment"), used))
 static const char g_payload_ident[] =
-    "Autosync PS5 v1.4.8\n"
-    "AUTOSYNC_PS5_VER:1.4.8\n"
+    "Autosync PS5 v1.4.9\n"
+    "AUTOSYNC_PS5_VER:1.4.9\n"
     "Payload: Autosync PS5\n"
-    "Version: v1.4.8\n"
+    "Version: v1.4.9\n"
     "Author: Bilie\n"
     "Description: Backup automatico de trofeus e saves do PS5 para o Google Drive\n";
 __attribute__((used))
-static const char g_payload_name_ver[] = "Autosync PS5 v1.4.8 AUTOSYNC_PS5_VER:1.4.8";
+static const char g_payload_name_ver[] = "Autosync PS5 v1.4.9 AUTOSYNC_PS5_VER:1.4.9";
 
 // Fuso do console: o navegador do PS5 reporta UTC no JavaScript, entao
 // o painel recebe epoch + offset local do servidor e formata todos os
@@ -178,7 +178,7 @@ static cloud_try_t cloud_try_req(const char *url, int ca_embedded, int force_ipv
         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, cloud_sink);
     }
     curl_easy_setopt(curl, CURLOPT_ERRORBUFFER, t.err);
-    curl_easy_setopt(curl, CURLOPT_USERAGENT, "AutosyncPS5/1.4.8 (PS5 payload)");
+    curl_easy_setopt(curl, CURLOPT_USERAGENT, "AutosyncPS5/1.4.9 (PS5 payload)");
     if (force_ipv4)
         curl_easy_setopt(curl, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
     if (accept_json)

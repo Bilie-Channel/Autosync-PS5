@@ -889,7 +889,7 @@ void send_notification(const char *msg) {
 // cannot read /data (proven working path from the JB notification archive).
 // NOTE: the notification daemon caches icons by URL — bump the filename when
 // the icon changes or the old image keeps showing from cache.
-#define TM_ICON_PATH "/user/data/trophy_manager/logo-autosync-ps5-v2.png"  // nome novo: cache do daemon
+#define TM_ICON_PATH "/user/data/trophy_manager/logo-autosync-ps5-v3.png"  // nome novo: cache do daemon
 #define SCE_NOTIF_SYSTEM_USER 0xFE
 
 static int (*g_sceNotificationSend)(int, int, const char*);
@@ -986,7 +986,7 @@ static void install_webui_tile(int port) {
     // Marcador inclui a versao do logo: trocar o logo forca reinstalar o
     // atalho para o icon0.png novo aparecer na tela inicial.
     char mark[600];
-    snprintf(mark, sizeof(mark), "%s|logo-autosync-ps5-v2", param_json);
+    snprintf(mark, sizeof(mark), "%s|logo-autosync-ps5-v3", param_json);
     if (!strcmp(seen, mark) && stat(WEBUI_TILE_DIR "/sce_sys/param.json", &st) == 0)
         return;   // already installed (com o logo atual)
     int rc = wdg_fn_call((void*)tile_install_work, param_json, NULL, NULL, NULL, 30000);
