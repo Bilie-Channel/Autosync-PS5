@@ -38,7 +38,7 @@ Só backup e restauração. Não edita troféus.
 
 ## Instalação
 
-1. Baixe o `autosync_ps5_v1.6.1.elf` em **Releases**.
+1. Baixe o `autosync_ps5_v1.6.2.elf` em **Releases**.
 2. Coloque o ELF no autoloader.
 3. Abra o painel na primeira ativação.
 4. Na aba **Nuvem**, escaneie o QR code e aprove.

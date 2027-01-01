@@ -1,5 +1,8 @@
 # Histórico de versões — Autosync PS5
 
+## v1.6.2
+- **Correção: seletor manual de idioma não aplicava** — a escolha nas Configurações chegava ao servidor com um `?` grudado no valor (`set=en?`), era rejeitada como inválida e nunca salvava; o painel voltava sempre ao idioma do console. Corrigido o envio, o servidor também tolera o `?`, a tradução aplica na hora **sem recarregar a página** (as Configurações não fecham mais ao trocar o idioma) e voltar ao português restaura os textos originais
+
 ## v1.6.1
 - **Árabe (العربية) completo com layout RTL**: painel inteiro traduzido para árabe e espelhado da direita para a esquerda (`dir=rtl`: barra lateral, menus, botões e cartões no sentido árabe, cursor nativo intacto). Console em árabe (id `ar-SA`) já abre em árabe no Automático; **العربية** também entrou no seletor de idioma das Configurações, e a escolha manual continua sobrepondo o automático
 - **Nomes em árabe**: nome do jogo lido primeiro em árabe no `param.json`/`tropmeta_ar-SA.json`, depois inglês/português brasileiro/padrão do jogo; tipo no nome do arquivo em árabe (`... - جوائز.zip`, `... - حفظ.zip`, segurança `... - حفظ - أمان.zip`), e o reconhecedor de backups aceita os nomes em árabe (e os de segurança em todos os idiomas) para listar, restaurar e apagar

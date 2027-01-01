@@ -1,6 +1,6 @@
 #ifndef AUTOSYNC_LANG_H
 #define AUTOSYNC_LANG_H
-// Autosync PS5 v1.6.1 — idioma sempre do console (arabe RTL na GUI).
+// Autosync PS5 v1.6.2 — idioma sempre do console (arabe RTL na GUI).
 // sceSystemServiceParamGetInt(1) = idioma do sistema (ABI PS4/PS5,
 // ids 0..30). GUI traduzida: pt/es/en; outros idiomas do console
 // caem para ingles na GUI, mas nomes de jogos usam a tag exata.

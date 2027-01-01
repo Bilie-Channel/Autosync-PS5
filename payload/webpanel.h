@@ -579,7 +579,7 @@ static void tm_arg(const char *q, const char *k, char *out, size_t sz) {
     for (const char *p = q; p && *p; p = strchr(p, '&'), p = p ? p + 1 : p) {
         size_t kl = strlen(k);
         if (!strncmp(p, k, kl) && p[kl] == '=') {
-            size_t n = strcspn(p + kl + 1, "&");
+            size_t n = strcspn(p + kl + 1, "&?");
             if (n >= sz) n = sz - 1;
             memcpy(out, p + kl + 1, n); out[n] = 0; web_urldecode(out); return;
         }
@@ -918,13 +918,15 @@ static void web_serve_one(int cs) {
     tm_arg(q, "p", ps, sizeof(ps));
     int ps4 = ps[0] == '4';
 
+    char choice_buf[16];
     if (!strcmp(target, "/time")) {
         // Relogio do console p/ o painel: epoch + offset local (o
         // navegador do PS5 reporta UTC e erraria os horarios do log).
         char result[192];
         int n = snprintf(result, sizeof(result),
-            "{\"epoch\":%ld,\"tz_offset\":%ld,\"version\":\"v1.6.1\",\"lang\":\"%s\",\"ui_lang\":%d}",
-            (long)time(NULL), cloud_tz_offset(), effective_lang_tag(), ui_lang());
+            "{\"epoch\":%ld,\"tz_offset\":%ld,\"version\":\"v1.6.2\",\"lang\":\"%s\",\"ui_lang\":%d,\"choice\":\"%s\"}",
+            (long)time(NULL), cloud_tz_offset(), effective_lang_tag(), ui_lang(),
+            (lang_choice(choice_buf, sizeof(choice_buf)), choice_buf));
         tm_reply(cs, 200, 0, result, (size_t)n,
                  "application/json; charset=utf-8");
         goto done;
