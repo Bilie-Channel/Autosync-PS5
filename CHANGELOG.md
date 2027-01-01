@@ -1,5 +1,8 @@
 # Histórico de versões — Autosync PS5
 
+## v1.7
+- **Listas voltaram a carregar — base v1.5 + tradução mínima**: a tradução foi refeita sobre os caminhos de carga da v1.5 (última funcional), sem tocar neles. Removidos o observador de mutações que retraduzia a tela a cada mudança, a retradução do painel inteiro a cada poll de status, a fila de cargas e o recarregamento por versão — era esse conjunto que travava o navegador do PS5 e impedia troféus e saves de carregarem. Agora a tradução é uma passada ao abrir, uma ao trocar o idioma (no lugar, sem recarregar as listas) e uma após cada lista renderizar. Seletor Automático (língua do console) + manual, GUI e nomes de jogos/arquivos no idioma, árabe RTL mantido
+
 ## v1.6.4
 - **Correção: listas de troféus e saves não carregavam** — o servidor anunciava a versão antiga (v1.6.2) no `/time` e o painel, vendo versão diferente da sua, recarregava a página no meio da carga das listas, em ciclo. Agora a versão tem fonte única no código (`AUTOSYNC_VERSION`), o build confere que painel e servidor batem e falha se divergirem, e o painel nunca recarrega duas vezes para a mesma versão. Tradução do painel também ficou mais leve (tabela pré-ordenada e cache) para o navegador do PS5
 

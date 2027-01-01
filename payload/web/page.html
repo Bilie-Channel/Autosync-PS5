@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta name=viewport content="width=device-width,initial-scale=1"><title>Autosync PS5 v1.6.4</title><link rel=icon type="image/png" href="/icon.png?v=logo-autosync-ps5-v3"><link rel=apple-touch-icon href="/icon.png?v=logo-autosync-ps5-v3"><style>
+<!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta name=viewport content="width=device-width,initial-scale=1"><title>Autosync PS5 v1.7</title><link rel=icon type="image/png" href="/icon.png?v=logo-autosync-ps5-v3"><link rel=apple-touch-icon href="/icon.png?v=logo-autosync-ps5-v3"><style>
 /* temas do Gerenciador Infinitude; padrao Azul infinito */
 :root{color-scheme:dark;--lateral:#132035;--lateral-texto:#b8cbe8;--papel:#20314e;--cartao:#18263f;--borda:#3a5078;--tinta:#eef4ff;--suave:#a9bcd8;--coral:#ff7a59;--verde:#1e9e7a;--verde2:#178463;--ruim:#ff8a7a;--neutro:#2c456b;--neutro2:#35527f;--campo:#101c30;--log:#0d1728;--log-texto:#ffe9d2;--pillok-bg:#1f4d3a;--pillok-texto:#a7e8c8;--pillwarn-bg:#574325;--pillwarn-texto:#ffd9a0;--desativado:#8298b5}
 html[data-tema=ameixa_noturna]{--lateral:#201627;--lateral-texto:#c9b8dd;--papel:#30243e;--cartao:#261b31;--borda:#4a3a5e;--tinta:#f6eff9;--suave:#b9a9c9;--coral:#ff7a59;--verde:#1e9e7a;--verde2:#178463;--ruim:#ff8a7a;--neutro:#433058;--neutro2:#4e3866;--campo:#1d1427;--log:#17101f;--log-texto:#ffe9d2;--pillok-bg:#1f4d3a;--pillok-texto:#a7e8c8;--pillwarn-bg:#5a4325;--pillwarn-texto:#ffd9a0;--desativado:#8d7d9e}
@@ -173,7 +173,7 @@ details .toolbar{margin-top:10px}details input{flex:1;min-width:190px}
 #autoPill{white-space:nowrap}
 @media(max-width:820px){.toolbar{flex-wrap:wrap;height:auto}.viewHead{min-height:0}#logWrap{left:10px;right:10px}}
 
-/* v1.6.4: arabe RTL — layout espelhado, cursor nativo intacto */
+/* v1.7: arabe RTL — layout espelhado, cursor nativo intacto */
 html[dir=rtl] #side{border-right:0;border-left:1px solid var(--borda)}
 html[dir=rtl] .nav button,html[dir=rtl] .nav a{text-align:right}
 html[dir=rtl] .game .pick{text-align:right}
@@ -189,7 +189,7 @@ html[dir=rtl] .game .small,html[dir=rtl] .bkCount{unicode-bidi:plaintext}
 @media(max-width:820px){html[dir=rtl] #side{border-left:0}}
 </style><script>try{var _t=localStorage.getItem('autosyncTema');if(_t&&_t!=='azul_infinito')document.documentElement.dataset.tema=_t}catch(e){}</script></head><body>
 <script>
-// v1.6.4 i18n (arabe RTL): idioma sempre do console (servidor /time lang), fallback
+// v1.7 i18n (arabe RTL): idioma sempre do console (servidor /time lang), fallback
 // navigator.language. GUI: pt/es/en; outros idiomas -> en.
 // Estrutura: adicionar lingua = nova coluna nas tabelas abaixo.
 let UI_LANG='pt';
@@ -389,23 +389,21 @@ function translateTree(root){
       e.setAttribute(a,UI_LANG==='pt'?e.dataset[k]:trText(e.dataset[k]))}})}
 let i18nBusy=false;
 function applyDir(){document.documentElement.dir=UI_LANG==='ar'?'rtl':'ltr'}
+let _langTag='';
 function setLang(tag){
-  UI_LANG=pickLang(tag);document.documentElement.lang=tag||UI_LANG;applyDir();
+  const l=pickLang(tag);
+  if(l===UI_LANG&&tag===_langTag)return;
+  UI_LANG=l;_langTag=tag||l;document.documentElement.lang=tag||l;applyDir();
   if(document.body)translateTree(document.body)}
+function translateLists(){
+  if(UI_LANG==='pt')return;
+  for(const id of['games','savesList']){const e=document.getElementById(id);if(e)translateTree(e)}}
 try{const _lc=localStorage.getItem('autosyncIdioma');UI_LANG=pickLang(_lc&&_lc!=='auto'?_lc:(navigator.language||'en'))}catch(e){UI_LANG=pickLang(navigator.language||'en')}applyDir();
 document.addEventListener('DOMContentLoaded',()=>translateTree(document.body));
-new MutationObserver(ms=>{
-  if(i18nBusy)return;i18nBusy=true;
-  try{for(const m of ms){if(m.type==='characterData'){
-      const _o=ORIG.get(m.target);
-      if(_o===undefined||(m.target.nodeValue!==_o&&m.target.nodeValue!==trText(_o)))ORIG.set(m.target,m.target.nodeValue);
-      const v=UI_LANG==='pt'?m.target.nodeValue:trText(ORIG.get(m.target));
-      if(v!==m.target.nodeValue)m.target.nodeValue=v}
-    for(const n of m.addedNodes)if(n.nodeType===1)translateTree(n);
-    else if(n.nodeType===3){if(!ORIG.has(n))ORIG.set(n,n.nodeValue);
-      const v=UI_LANG==='pt'?ORIG.get(n):trText(ORIG.get(n));
-      if(v!==n.nodeValue)n.nodeValue=v}}}finally{i18nBusy=false}
-}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+// v1.7: SEM MutationObserver e sem retraducao por poll — era isso que
+// travava o navegador do PS5 e as listas nao carregavam. Traducao:
+// uma passada ao abrir, uma ao trocar o idioma, uma apos cada lista
+// renderizar (translateLists). Caminhos de carga = v1.5, intocados.
 </script>
 
 <aside id=side>
@@ -423,7 +421,7 @@ new MutationObserver(ms=>{
 <div id=sideCloud></div>
 <button id=gear>Configurações</button>
 </div>
-<div id=foot><div class=small style="margin-bottom:4px">Controle: L1/R1 abas</div><span id=credito>Autosync PS5 v1.6.4<br>criado por Bilie<br><span class=base>baseado no Trophy Manager de TMGHD272</span></span></div>
+<div id=foot><div class=small style="margin-bottom:4px">Controle: L1/R1 abas</div><span id=credito>Autosync PS5 v1.7<br>criado por Bilie<br><span class=base>baseado no Trophy Manager de TMGHD272</span></span></div>
 </aside>
 
 <div id=main>
@@ -507,7 +505,7 @@ new MutationObserver(ms=>{
 <label>Tema <select id=tema><option value=azul_infinito>Azul infinito</option><option value=ameixa_noturna>Ameixa noturna</option><option value=grafite_quente>Grafite quente</option></select></label>
 <label>Idioma <select id=idioma><option value=auto>Automático (língua do console)</option><option value=pt-BR>Português (Brasil)</option><option value=pt>Português</option><option value=en>English</option><option value=es>Español</option><option value=fr>Français</option><option value=de>Deutsch</option><option value=it>Italiano</option><option value=ja>日本語</option><option value=ar>العربية</option></select></label>
 <label>Mostrar registro <input id=showLog type=checkbox></label>
-<p class=dialogText>Autosync PS5 v1.6.4 · criado por Bilie<br>Baseado no Trophy Manager de TMGHD272.</p>
+<p class=dialogText>Autosync PS5 v1.7 · criado por Bilie<br>Baseado no Trophy Manager de TMGHD272.</p>
 <div class=dialogBtns><button id=saveSet class=primary>Salvar</button><button id=stopPayload class=danger>Parar o payload</button><button id=cancelSet>Cancelar</button></div>
 </div></div>
 <script>/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license, http://www.d-project.com/ */
@@ -529,20 +527,15 @@ try{$('idioma').value=localStorage.getItem('autosyncIdioma')||'auto'}catch(e){}
 $('idioma').onchange=async()=>{const v=$('idioma').value;
   try{localStorage.setItem('autosyncIdioma',v)}catch(e){}
   try{const r=await(await call('/language',{set:v})).json();if(r&&r.lang)setLang(r.lang)}catch(e){if(v!=='auto')setLang(v)}
-  queueLists()};
+  /* sem recarregar listas: traduz no lugar; nomes seguem no proximo Atualizar */};
 const plural=(n,um,muitos)=>n===1?um:muitos;
 // O navegador do PS5 reporta UTC: os horarios do painel seguem o
 // relogio/fuso do console, sincronizados via /time e nos status.
 let tzOffset=null,epochBase=0,clientBase=0,clockReady=false,pendingLog=[];
 const finiteNum=n=>typeof n==='number'&&isFinite(n);
-const PANEL_VERSION='v1.6.4';
+const PANEL_VERSION='v1.7';
 function syncClock(s){if(s&&s.choice){try{localStorage.setItem('autosyncIdioma',s.choice)}catch(e){}const _sel=$('idioma');if(_sel&&_sel.value!==s.choice)_sel.value=s.choice}
   if(s&&s.lang&&typeof setLang==='function')setLang(s.lang);
-  if(s&&s.version&&s.version!==PANEL_VERSION){
-    try{if(new URLSearchParams(location.search).get('v')!==s.version&&
-        sessionStorage.getItem('autosyncReload')!==s.version){
-      sessionStorage.setItem('autosyncReload',s.version);
-      location.replace('/?v='+encodeURIComponent(s.version));return false}}catch(e){}}
   if(!s||!finiteNum(s.epoch)||!finiteNum(s.tz_offset))return false;
   if(s.epoch<1577836800||s.epoch>4102444800||Math.abs(s.tz_offset)>14*3600)return false;
   const now=Date.now();if(!finiteNum(now))return false;
@@ -659,13 +652,8 @@ function trpRows(raw){
 const withTimeout=(promise,ms,what)=>Promise.race([promise,
   sleep(ms).then(()=>{throw Error('Tempo esgotado carregando '+what+' ('+Math.round(ms/1000)+' s). Toque em Atualizar para tentar de novo.')})]);
 
-let listChain=Promise.resolve();
-function queueLists(){const job=async()=>{
-  for(let i=0;i<2;i++){try{await loadInner();break}catch(e){if(i)log('Troféus: '+e.message);await sleep(1500)}}
-  for(let i=0;i<2;i++){try{await loadSavesInner();break}catch(e){await sleep(1500)}}};
-  const r=listChain.then(job,job);listChain=r.catch(()=>{});return r}
-function load(){const r=listChain.then(()=>loadInner(),()=>loadInner());listChain=r.catch(()=>{});return r}
-function loadSaves(){const r=listChain.then(()=>loadSavesInner(),()=>loadSavesInner());listChain=r.catch(()=>{});return r}
+function load(){return loadInner()}
+function loadSaves(){return loadSavesInner()}
 async function loadInner(){
   log('Carregando os troféus...');
   trophyStatus('Troféus: carregando a lista de jogos...',true);
@@ -699,7 +687,7 @@ async function loadInner(){
     if(s.ps4){s.trophies=old.trophies;s.files=old.files}}
   sets=out.sort((a,b)=>a.name.localeCompare(b.name,(document.documentElement.lang||'en')));
   expanded=keep?sets.find(s=>s.npwr+s.uid===keep)||null:null;
-  await updateRunning();drawProfiles();draw();
+  await updateRunning();drawProfiles();draw();translateLists();
   const n5=sets.filter(s=>!s.ps4).length,n4=sets.filter(s=>s.ps4).length;
   log(n5+' '+plural(n5,'lista','listas')+' de troféus PS5 e '+n4+' PS4');
   trophyStatus('Troféus: '+(n5+n4)+' '+plural(n5+n4,'jogo carregado','jogos carregados')+'.',false);
@@ -720,7 +708,7 @@ async function refreshTrophyBackups(){
       return{npwr,uid,acc,b,ps4:ps4==='1',name,mt:+mt||0}});
     for(const x of trophyBackupsAll){const own=sets.find(y=>y.npwr===x.npwr&&y.uid===x.uid);x.name=own?own.name:x.name||x.npwr}
   }catch(e){}
-  if(!busy)draw()}
+  if(!busy){draw();translateLists()}}
 const backupsOf=s=>trophyBackupsAll.filter(x=>x.npwr===s.npwr&&x.uid===s.uid);
 function backupSummary(s){const list=backupsOf(s);
   if(!list.length)return'sem backup ainda';
@@ -1100,7 +1088,7 @@ async function loadSavesInner(){
   sel.append(new Option('Todos os perfis',''));
   for(const prof of s.profiles||[])sel.append(new Option(prof.name,prof.uid));
   sel.value=[...sel.options].some(o=>o.value===was)?was:'';
-  renderSaves();
+  renderSaves();translateLists();
   clearTimeout(savesTimer);
   if(s.running)savesTimer=setTimeout(pollSaves,2000);
 }

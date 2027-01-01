@@ -17,13 +17,13 @@
 #include "ca_bundle.h"
 #include "lang.h"   // g_cloud_ca_bundle / g_cloud_ca_bundle_len (pacbrew ca-bundle.crt)
 
-#define AUTOSYNC_VERSION "1.6.4"
+#define AUTOSYNC_VERSION "1.7"
 #define CLOUD_BUILD_NAME "Autosync PS5 v" AUTOSYNC_VERSION
 
 // Identificacao embutida no ELF para os payload managers (pedido do
 // Fernando: o nome tem que aparecer tambem no payload manager).
 // O itsPLK ps5-payload-manager deriva nome/versao do nome do arquivo
-// (padrao Nome_versao.elf, ja seguido: autosync_ps5_v1.6.4.elf) e
+// (padrao Nome_versao.elf, ja seguido: autosync_ps5_v1.7.elf) e
 // verifica versao embutida no formato NOME_VER:X.Y.Z (convencao do
 // PLDMGR_VER dele). Nao ha convencao de nota ELF no ps5-payload-sdk,
 // entao gravamos as strings na secao .comment (sobrevive ao strip) e
