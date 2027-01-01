@@ -2,7 +2,6 @@
   <img src="banner.png" alt="Autosync PS5" width="100%">
 </p>
 
-
 <h1 align="center">Autosync PS5</h1>
 
 <p align="center">
@@ -17,111 +16,57 @@
 
 ---
 
-O Autosync PS5 é um payload para PS5 com jailbreak que faz backup dos
-troféus e dos saves de todos os jogos e envia os backups novos para a
-**sua própria conta do Google Drive**, automaticamente, sem duplicar e sem
-apagar nada.
-
-Troféus e saves ficam sempre separados: pastas, abas e contagens próprias.
-
 **Testado no PS5 Slim, firmware 12.60.**
 
-É um programa só de **backup e restauração**: não desbloqueia, não zera e
-não edita troféu nenhum.
+Só backup e restauração. Não edita troféus.
 
 ## Recursos
 
-- **Backup automático de troféus** — ao ativar o payload e a cada
-  5 minutos com ele ativo. Desbloqueou uma conquista jogando, o backup novo
-  é criado e enviado sozinho, sem reiniciar.
-- **Backup automático de saves** — ao ativar o payload, verifica todos os
-  jogos e perfis e só cria backup do que mudou. Jogo em execução é pulado.
-- **Google Drive por QR code** — conecte uma única vez escaneando o QR com
-  o celular e aprovando na sua conta. Sem digitar senha no console e sem
-  configurar nada.
-- **Envio automático** — backups novos sobem para as pastas
-  `PS5-Trophy-Backups` (troféus) e `PS5-Save-Backups` (saves) do seu Drive.
-  Nada é apagado nem sobrescrito na nuvem.
-- **Criar e restaurar por jogo** — cada jogo tem os botões
-  **Criar backup** e **Restaurar backup**; restaurar abre a lista de
-  backups daquele jogo.
-- **Restaurar todos** — restaura o backup mais recente de cada jogo em
-  sequência, com progresso e cancelar. Feito para console novo ou formatado.
-- **Save portátil** — backup pensado para formatação e troca de console,
-  com backup de segurança antes de restaurar.
-- **Painel no idioma do console** — português brasileiro, português,
-  inglês, espanhol, francês, alemão, italiano, japonês e árabe, com
-  seleção manual nas Configurações. Abas Troféus, Saves e Nuvem, com
-  imagem e nome reais dos jogos, busca, filtro de perfil e ordenação.
-  L1/R1 trocam de aba no controle.
-- **Temas do painel** — Azul infinito, Ameixa noturna e Grafite quente.
+- Backup automático de troféus e saves.
+- Envio para o seu Google Drive.
+- Conexão por QR code, uma única vez.
+- Criar e restaurar backup por jogo.
+- Restaurar todos de uma vez.
+- Painel no idioma do console.
+- Temas do painel.
 
 ## Requisitos
 
-- PS5 com jailbreak e um carregador de payloads (payload loader ou
-  autoloader).
-- Uma conta Google com Google Drive.
-- Celular na mesma rede, só para aprovar a primeira conexão pelo QR code.
+- PS5 com jailbreak.
+- Conta Google com Drive.
+- Celular para a primeira conexão.
 
 ## Instalação
 
-1. Baixe o `autosync_ps5_v1.6.1.elf` na página de **Releases** deste
-   repositório.
-2. **Coloque o ELF no autoloader** do seu desbloqueio. Assim ele
-   sincroniza sozinho a cada desbloqueio, sem abrir nada.
-3. Na primeira ativação, abra o painel pelo atalho na tela inicial do PS5
-   ou pelo endereço mostrado na notificação.
-4. Vá na aba **Nuvem**, escaneie o QR code com o celular e aprove o
-   acesso na sua conta Google.
-5. Pronto. Daí em diante, troféus e saves que mudarem sobem sozinhos para
-   o seu Drive. O painel só é necessário para restaurar um backup ou criar
-   um backup manual.
-
+1. Baixe o `autosync_ps5_v1.6.1.elf` em **Releases**.
+2. Coloque o ELF no autoloader.
+3. Abra o painel na primeira ativação.
+4. Na aba **Nuvem**, escaneie o QR code e aprove.
+5. Pronto. O backup passa a ser automático.
 
 ## Restaurar um save
 
 > **Para restaurar seu Save, abra o jogo ao menos uma vez.**
 
-Depois de formatar ou trocar de console, abra o jogo uma vez e gere um
-save antes de restaurar. Sem nenhum save do jogo no console, o jogo não
-reconhece o save restaurado — por isso esse passo é obrigatório.
-
-Antes de restaurar, o Autosync PS5 faz um backup de segurança do estado
-atual, para você poder voltar atrás.
+Depois, restaure pelo painel.
 
 ## Privacidade
 
-- No Google Drive, o aplicativo usa o escopo **`drive.file`**: ele só
-  enxerga e gerencia os arquivos e as pastas que ele mesmo cria. Não lê,
-  não altera e não apaga nenhum outro arquivo da sua conta.
-- Os backups ficam na **sua** conta do Drive e os tokens de acesso ficam
-  guardados **somente no seu console**.
-- Não existe servidor do Autosync PS5: o desenvolvedor não recebe, não
-  armazena e não tem acesso a nenhum dado seu.
-- Você pode desconectar a conta a qualquer momento na aba Nuvem e revogar
-  o acesso nas configurações de segurança da sua conta Google.
+- Os backups ficam na sua conta do Drive.
+- O acesso fica guardado só no seu console.
+- Você pode desconectar quando quiser.
 
 ## Perguntas frequentes
 
 **Preciso abrir o painel para sincronizar?**
-Não. Com o ELF no autoloader, a sincronização acontece sozinha a cada
-desbloqueio. O painel é só para a primeira conexão pelo QR code,
-restaurações e backups manuais.
+Não. Com o ELF no autoloader, sincroniza sozinho.
 
-**A linha da nuvem diz "0 enviados". Deu erro?**
-Não: significa que nada mudou desde a última sincronização. Só sobe backup
-novo.
+**"0 enviados" é erro?**
+Não. Significa que nada mudou.
 
-**Formatei o console. Como restauro tudo?**
-Conecte o Google de novo pelo QR code, abra cada jogo uma vez para gerar
-um save e use o **Restaurar todos** nas abas Troféus e Saves.
-
+**Formatei o console. E agora?**
+Conecte o Google, abra cada jogo uma vez e use **Restaurar todos**.
 
 ## Aviso
 
-Use por sua conta e risco. Jailbreak sempre envolve risco, inclusive de
-banimento da PSN, como já avisado no projeto original. Troféus já
-sincronizados com a PSN não são alterados por backup/restauração.
-
-Faça um primeiro backup completo e confira as pastas no Drive antes de
-confiar a recuperação a ele.
+Use por sua conta e risco. Jailbreak envolve risco de banimento da PSN.
