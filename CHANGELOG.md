@@ -1,5 +1,8 @@
 # Histórico de versões — Autosync PS5
 
+## v1.6.3
+- **Correção: listas não carregavam após trocar o idioma** — troféus e saves recarregavam ao mesmo tempo e travavam um ao outro; agora as cargas entram numa fila única, uma de cada vez, com nova tentativa automática se falhar
+
 ## v1.6.2
 - **Correção: seletor manual de idioma não aplicava** — a escolha nas Configurações chegava ao servidor com um `?` grudado no valor (`set=en?`), era rejeitada como inválida e nunca salvava; o painel voltava sempre ao idioma do console. Corrigido o envio, o servidor também tolera o `?`, a tradução aplica na hora **sem recarregar a página** (as Configurações não fecham mais ao trocar o idioma) e voltar ao português restaura os textos originais
 

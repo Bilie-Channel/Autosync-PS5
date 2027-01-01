@@ -1,6 +1,6 @@
-# Autosync PS5 v1.6.2
+# Autosync PS5 v1.6.3
 
-## Correção da v1.6.2 — seletor de idioma
+## Correção da v1.6.3 — seletor de idioma
 
 - O idioma escolhido manualmente nas Configurações (English, Español,
   العربية etc.) agora **aplica de verdade** e fica salvo. Antes a escolha
