@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 SDK="${PS5_PAYLOAD_SDK:-$PWD/../../toolchain/ps5-payload-sdk}"
 HB="$SDK/target/user/homebrew"
 # Nome do ELF leva a versao (pedido do Fernando): autosync_ps5_vX.Y.Z.elf
-VER=$(grep -o 'Autosync PS5 v[0-9.]*\(-test\)\?' cloud.h | head -1 | sed 's/Autosync PS5 //')
+VER=v$(grep -o 'AUTOSYNC_VERSION "[0-9.]*"' cloud.h | head -1 | cut -d'"' -f2)
 OUT="$PWD/../../autosync_ps5_${VER:-v0.0.0}.elf"
 mkdir -p build
 

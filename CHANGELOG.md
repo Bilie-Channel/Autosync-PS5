@@ -1,5 +1,8 @@
 # Histórico de versões — Autosync PS5
 
+## v1.6.4
+- **Correção: listas de troféus e saves não carregavam** — o servidor anunciava a versão antiga (v1.6.2) no `/time` e o painel, vendo versão diferente da sua, recarregava a página no meio da carga das listas, em ciclo. Agora a versão tem fonte única no código (`AUTOSYNC_VERSION`), o build confere que painel e servidor batem e falha se divergirem, e o painel nunca recarrega duas vezes para a mesma versão. Tradução do painel também ficou mais leve (tabela pré-ordenada e cache) para o navegador do PS5
+
 ## v1.6.3
 - **Correção: listas não carregavam após trocar o idioma** — troféus e saves recarregavam ao mesmo tempo e travavam um ao outro; agora as cargas entram numa fila única, uma de cada vez, com nova tentativa automática se falhar
 
