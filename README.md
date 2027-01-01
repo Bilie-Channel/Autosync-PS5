@@ -24,6 +24,8 @@ apagar nada.
 
 Troféus e saves ficam sempre separados: pastas, abas e contagens próprias.
 
+**Testado no PS5 Slim, firmware 12.60.**
+
 É um programa só de **backup e restauração**: não desbloqueia, não zera e
 não edita troféu nenhum.
 
@@ -47,7 +49,9 @@ não edita troféu nenhum.
   sequência, com progresso e cancelar. Feito para console novo ou formatado.
 - **Save portátil** — backup pensado para formatação e troca de console,
   com backup de segurança antes de restaurar.
-- **Painel em português brasileiro** — abas Troféus, Saves e Nuvem, com
+- **Painel no idioma do console** — português brasileiro, português,
+  inglês, espanhol, francês, alemão, italiano, japonês e árabe, com
+  seleção manual nas Configurações. Abas Troféus, Saves e Nuvem, com
   imagem e nome reais dos jogos, busca, filtro de perfil e ordenação.
   L1/R1 trocam de aba no controle.
 - **Temas do painel** — Azul infinito, Ameixa noturna e Grafite quente.
@@ -73,19 +77,6 @@ não edita troféu nenhum.
    o seu Drive. O painel só é necessário para restaurar um backup ou criar
    um backup manual.
 
-## Como funciona
-
-- Ao ativar, o Autosync PS5 verifica troféus e saves de todos os jogos e
-  perfis. Só o que mudou desde a última vez vira backup novo e é enviado.
-- Com o payload ativo, os troféus continuam sendo verificados a cada
-  5 minutos, então uma conquista desbloqueada durante o jogo também é
-  salva sem precisar reiniciar.
-- Se nada mudou, nada é criado nem enviado: a linha da nuvem mostrando
-  "0 enviados" significa apenas que está tudo em dia.
-- Alguns setups de DNS de jailbreak bloqueiam os domínios do Google
-  (`*.googleapis.com`). O Autosync PS5 contorna isso resolvendo esses
-  domínios via DNS-over-HTTPS, com o certificado validado normalmente.
-  Você não precisa mudar nada na rede.
 
 ## Restaurar um save
 
@@ -125,29 +116,6 @@ novo.
 Conecte o Google de novo pelo QR code, abra cada jogo uma vez para gerar
 um save e use o **Restaurar todos** nas abas Troféus e Saves.
 
-**Ele edita ou desbloqueia troféus?**
-Não. As funções de edição do projeto original foram removidas, inclusive
-por dentro: só backup e restauração.
-
-**Os backups são compatíveis com o Trophy Manager original?**
-Sim, mesmo formato e mesma pasta no console.
-
-## Compilar
-
-O código-fonte do payload está na pasta `payload/`. Veja
-`payload/README-compilar.md` para as instruções de compilação.
-
-## Créditos e licença
-
-Autosync PS5, criado por **Bilie**, é um fork do
-[PS5 Trophy Manager](https://github.com/tmghd272/PS5-Trophy-Manager) de
-**TMGHD272**: a leitura de troféus, o backup e a restauração vêm do projeto
-original. Por cima foram adicionados o backup automático, o backup de
-saves, o login por QR e o envio ao Google Drive, o *Restaurar todos*, a
-remoção das funções de edição, o painel em português e o visual novo.
-
-Distribuído sob a licença **GPL-3.0** (arquivo `LICENSE`), como o projeto
-original.
 
 ## Aviso
 
